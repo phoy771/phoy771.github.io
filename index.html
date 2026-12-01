@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khamphoy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;800&family=Noto+Sans+Lao:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's personal portfolio, confident and tidy
+   IDEA the printed portfolio deck itself: navy poster type, folded-corner triangles, pastel periwinkle panels
+   PICTURE a pastel field with three real product shots (food app, admin web, taxi app) under a giant PORTFOLIO
+   COLOUR white ground, deep navy ink and fields, periwinkle support, soft pink accent; night = navy ground
+   TYPE Bebas Neue for headings, Inter for body and subtitles, Mrs Saint Delafield for the red signature, Noto Sans Lao for Lao
+   LAYOUT laptop: name strip, giant word, info left + collage right; phone: word, collage, info */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d2547;--soft:#5a6285;--navy:#1d2547;--peri:#7e90dc;--pale:#f3f5fd;--pink:#f6d9df;--line:#dfe3f4;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Lao",system-ui,sans-serif;overflow-x:clip}
+:root[data-lang=lo] body{font-family:"Noto Sans Lao",Inter,system-ui,sans-serif;line-height:1.75}
+:root[data-lang=lo] .en,:root:not([data-lang=lo]) .lo{display:none!important}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;text-wrap:balance}
+h3{font-size:22px;line-height:1.25;margin:0 0 8px;font-weight:800}
+p{margin:0 0 14px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:400 28px/1 "Bebas Neue",Impact,sans-serif;text-decoration:none;letter-spacing:.01em}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--soft);padding:6px 0}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px/1 Inter,"Noto Sans Lao",sans-serif;border:0;background:transparent;color:var(--ink);padding:0 16px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lang button:focus-visible,.btn:focus-visible,.z:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+/* hero */
+.hero{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:calc(100svh - 61px);padding-block:clamp(20px,3vw,36px);background:#fff}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.htop small{font-size:14px;font-weight:600;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.pill:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+.hmid{display:grid;place-items:center;padding-block:clamp(40px,8vw,90px)}
+.wbox{position:relative;display:inline-block}
+.word{font:400 clamp(88px,20vw,300px)/.82 "Bebas Neue",Impact,sans-serif;margin:0;letter-spacing:-.005em;color:#141414}
+.reg{position:absolute;top:.02em;right:-.5em;font:500 clamp(18px,3vw,40px)/1 Inter,sans-serif;width:1.25em;height:1.25em;border:2px solid #141414;border-radius:50%;display:grid;place-items:center;color:#141414}
+.reg::after{content:"R";font-size:.62em}
+.sig{position:absolute;left:21%;top:34%;font:400 clamp(56px,12vw,170px)/1 "Mrs Saint Delafield",cursive;color:#d6334a;transform:rotate(-24deg);transform-origin:left bottom;white-space:nowrap;pointer-events:none;padding:0 .3em}
+.hbot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hinfo .lab{display:inline-block;background:#141414;color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em;padding:3px 8px;margin-bottom:10px}
+.hinfo .nm{font-size:15px;font-weight:800;margin:0 0 2px}
+.hinfo p{font-size:14px;color:var(--soft);margin:0;line-height:1.55}
+.dots{display:flex;gap:7px;padding-bottom:4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d6334a}
+.ct{display:grid;gap:6px;margin:0 0 22px;font-size:15px}
+.ct span{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--navy);margin-left:8px}
+.stage{position:relative;background:var(--peri);border-radius:28px 28px 0 0;min-height:clamp(260px,30vw,400px);overflow:hidden}
+.stage::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:90%;background:var(--pink);border-radius:50%;opacity:.7}
+.stage img{position:absolute;border-radius:14px;box-shadow:0 18px 30px -14px rgba(16,21,46,.55);background:#fff}
+.s1{left:5%;bottom:-6%;width:34%;transform:rotate(-5deg)}
+.s2{left:33%;bottom:8%;width:45%;z-index:2}
+.s3{right:3%;top:8%;width:30%;transform:rotate(4deg)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about .txt{font-size:17px;max-width:66ch}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px}
+.fact b{display:block;font-size:13px;color:var(--soft);font-weight:600;margin-bottom:2px}
+.tools{background:#fff;border-radius:16px;padding:12px 16px;border:1px solid var(--line)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+.sk{padding:4px clamp(16px,2.4vw,32px);border-left:1px solid #cfd2dc}
+.sk:nth-child(3n+1){border-left:0;padding-left:0}
+.sk h3{font:400 clamp(22px,2vw,26px)/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#141414;margin:0 0 10px}
+.sk p{margin:0;color:#7a7d88;font-size:15px;line-height:1.55;max-width:30ch}
+@media(max-width:800px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.sk:nth-child(3n+1){border-left:1px solid #cfd2dc;padding-left:clamp(16px,2.4vw,32px)}.sk:nth-child(2n+1){border-left:0;padding-left:0}}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr);row-gap:0}.sk,.sk:nth-child(n){border-left:0;padding:16px 0;border-top:1px solid #cfd2dc}.sk:first-child{border-top:0}}
+.z{border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff;padding:0;display:block;width:100%}
+.z img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s}
+.z:hover img{transform:scale(1.04)}
+/* experience */
+.tl{display:grid;gap:16px}
+.job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1.5px solid var(--navy);border-radius:999px;padding:18px 36px 18px 28px}
+.job .n{font:400 clamp(48px,5.5vw,72px)/1 "Bebas Neue",Impact,sans-serif;color:var(--peri)}
+.job .yr{font-weight:800;font-size:clamp(17px,2vw,22px);margin:0}
+.job .pl{margin:0;color:var(--soft)}
+/* projects */
+.alt{background:#fff;border-top:1px solid var(--line)}
+#experience,#graphics,#about{border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--line);align-items:start}
+.proj:first-of-type{border-top:0;padding-top:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0 6px 10px 0}
+.pics{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pics .z{aspect-ratio:4/3}
+.pics .w{grid-column:1/-1;aspect-ratio:auto}
+.pics .w img{height:auto;object-fit:contain}
+.pics.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pics.two .z{aspect-ratio:1/1}
+.pics .tall{grid-row:span 2;aspect-ratio:auto;position:relative;min-height:240px}
+.pics .tall img{position:absolute;inset:0}
+/* graphics */
+.ghead{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,48px)}
+.ghead h2{margin:0}
+.gintro{margin:0;color:var(--soft);font-size:17px;max-width:60ch}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.pc{background:#f2f3f6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.pc.wide{grid-column:span 3}.pc.narrow{grid-column:span 2}
+.fan{display:flex;justify-content:center;align-items:center;padding:clamp(28px,4vw,44px) 5cqi 14px;flex:1}
+.fan .z{flex:none;width:var(--w);aspect-ratio:auto;height:auto;margin-left:calc(var(--o) * -1);transform:translateY(var(--y)) rotate(var(--r));box-shadow:0 14px 26px -14px rgba(20,20,20,.45);border-radius:8px;transition:transform .5s cubic-bezier(.22,.61,.36,1),margin .5s cubic-bezier(.22,.61,.36,1),box-shadow .3s;position:relative;translate:none}
+.fan .z:first-child{margin-left:0}
+.fan .z img{height:auto;object-fit:contain}
+.pc:hover .fan .z{margin-left:calc(var(--o) * -0.35);transform:translateY(0) rotate(0)}
+.pc:hover .fan .z:first-child{margin-left:0}
+.fan .z:hover{z-index:20!important;transform:translateY(-10px) scale(1.06)!important;box-shadow:0 24px 36px -16px rgba(20,20,20,.55);translate:none}
+.pct{padding:6px 24px 24px}
+.pct h3{font-size:clamp(20px,2vw,24px);margin:10px 0 6px}
+.pct p{margin:0;color:var(--soft);font-size:15px;max-width:52ch}
+.cnt{display:inline-block;font-size:12px;font-weight:600;color:var(--navy);background:#fff;border-radius:999px;padding:3px 10px}
+.z{transition:box-shadow .35s,translate .35s}
+.z:hover{translate:0 -6px;box-shadow:0 22px 34px -20px rgba(29,37,71,.55)}
+@media(max-width:800px){.pgrid{grid-template-columns:minmax(0,1fr)}.pc.wide,.pc.narrow{grid-column:auto}.ghead{grid-template-columns:minmax(0,1fr)}.gintro{justify-self:start}}
+/* events */
+.ev{margin-bottom:40px}
+.ev h3{font-size:clamp(22px,2.6vw,30px)}
+.eg{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(130px,17vw,210px)}
+.eg .z{height:100%}
+.eg .big{grid-column:span 2;grid-row:span 2}
+.eg .wd{grid-column:span 2}
+.eg .full{grid-column:1/-1}
+.eg.six{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto}
+.eg.six .z{aspect-ratio:3/4;height:auto}
+/* contact */
+.contact{background:#fff;color:#141414;position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(24px,4vw,40px)}
+.ctop small{font-size:13px;font-weight:800;letter-spacing:.04em}
+.pill2{font-size:13px;border:1.5px solid #141414;border-radius:999px;padding:4px 14px}
+.cwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ch{font:400 clamp(64px,9vw,128px)/.88 "Bebas Neue","Noto Sans Lao",sans-serif;margin:0 0 clamp(28px,4vw,56px);color:#141414;letter-spacing:0}
+:root[data-lang=lo] .ch{font:800 clamp(40px,5.5vw,72px)/1.1 "Noto Sans Lao",sans-serif}
+.rows{margin:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:18px 0;border-bottom:1.5px solid #141414}
+.row dt{font:400 22px/1.2 "Bebas Neue","Noto Sans Lao",sans-serif;letter-spacing:.02em}
+:root[data-lang=lo] .row dt{font:700 16px/1.4 "Noto Sans Lao",sans-serif}
+.row dd{margin:0;font-size:15px;line-height:1.6;color:#333;overflow-wrap:anywhere}
+.row a{text-decoration:none}
+.row a:hover{color:#d6334a}
+.cright{position:relative;display:flex;align-items:flex-end;gap:18px;justify-content:center}
+.photo{width:min(100%,340px);aspect-ratio:3/4;overflow:hidden;background:#eee}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.sig2{position:absolute;left:36%;top:4%;font:400 clamp(54px,6.4vw,96px)/1 "Mrs Saint Delafield",cursive;color:#d6334a;transform:rotate(-24deg);pointer-events:none;white-space:nowrap;padding:0 .3em}
+.side{display:flex;align-items:flex-end;gap:12px}
+.bc{width:14px;height:64px;background:repeating-linear-gradient(0deg,#141414 0 2px,transparent 2px 4px,#141414 4px 5px,transparent 5px 8px)}
+.vt{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;gap:6px}
+.vt b{font-size:13px;letter-spacing:.04em}
+.vt small{font-size:12px;color:#555}
+.js .sig2{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .4s}
+.js .photo.in~.sig2{clip-path:inset(-20% -10% -20% 0)}
+
+footer{background:#fff;color:var(--soft);font-size:14px;padding:16px max(5vw,16px);border-top:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:56px}
+.ftitle{position:sticky;top:96px}
+.fn{font:400 clamp(88px,10vw,150px)/.85 "Bebas Neue",sans-serif;margin:0 0 14px;color:#141414;letter-spacing:.01em}
+.feat h3{font-size:18px;font-weight:600;color:var(--soft);margin:0}
+.fgal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:14px;height:clamp(380px,44vw,560px)}
+.fcol{display:flex;flex-direction:column;gap:14px;min-height:0}
+.fcol .z{border-radius:4px;min-height:0;height:auto}
+.c1 .s{flex:1}.c1 .l{flex:2.1}
+.c2 .l{flex:1.7}.c2 .s{flex:1}
+.fcol .z img{height:100%}
+.fgal.jm{display:flex;flex-direction:column;height:auto;gap:14px}
+.jm .pano{aspect-ratio:2/1;border-radius:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trio .z{aspect-ratio:4/3;border-radius:4px}
+.fpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-height:0}
+.fpair .z{height:100%}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.ftitle{position:static;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.fn{margin:0}.feat h3{width:100%}.fgal{height:420px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}.fcol{gap:8px}.fpair{gap:8px}.fgal.jm{height:auto;gap:8px}.trio{gap:8px}}
+/* type system: headings Bebas Neue, body Inter, signature Mrs Saint Delafield */
+h2,h3,.job .yr{font-family:"Bebas Neue","Noto Sans Lao",sans-serif;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
+.proj h3{font-size:clamp(28px,2.6vw,34px);line-height:1}
+.pct h3{font-size:clamp(30px,2.8vw,38px);line-height:1}
+.feat h3{font-size:clamp(24px,2.2vw,30px);color:var(--soft)}
+.ev h3{font-size:clamp(26px,2.6vw,34px)}
+.job .yr{font-size:clamp(24px,2.4vw,32px);line-height:1.05}
+:root[data-lang=lo] h2 .lo,:root[data-lang=lo] h3 .lo,:root[data-lang=lo] .job .yr .lo{font-family:"Noto Sans Lao",sans-serif;font-weight:800;font-size:.72em;letter-spacing:0;line-height:1.3}
+:root[data-lang=lo] .ch .lo{font-size:1em}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,13,30,.92);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px;background:#fff}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.lb .x{top:10px;right:10px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
+@media(max-width:900px){.series,.series.rev{grid-template-columns:minmax(0,1fr)}.series.rev .sinfo{order:0}.ghead{grid-template-columns:minmax(0,1fr)}.gintro{justify-self:start}.zig{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.proj{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.eg.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.hero{min-height:72svh}.hmid{padding-block:64px}.wbox{margin-right:.5em}.hbot{flex-direction:column;align-items:flex-start}.dots{display:none}.reg{right:-.55em}.hgrid{grid-template-columns:minmax(0,1fr)}.stage{order:-1;border-radius:20px;margin-bottom:6px}.links{display:none}.job{border-radius:24px;padding:16px 20px;gap:14px}.cwrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}.lb{padding:56px 8px}}
+@media(max-width:480px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .big{grid-column:auto;grid-row:auto}.car .z{flex-basis:72%}.pics,.eg{grid-template-columns:repeat(2,minmax(0,1fr))}.eg{grid-auto-rows:120px}.eg .big,.eg .wd{grid-column:1/-1}.btn.o{margin:10px 0 0}}
+/* scroll motion */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .zig .z.rv{transform:translateY(84px)}.js .zig .z.rv.in{transform:none}.js .zig .z.rv.in:nth-child(even){transform:translateY(48px)}
+.js .word{opacity:0;transform:translateY(40px) scale(.97);animation:up 1.1s cubic-bezier(.22,.61,.36,1) .1s forwards}
+.js .reg{opacity:0;animation:fade .8s ease .9s forwards}
+.js .sig{clip-path:inset(-20% 100% -20% 0);animation:draw 1.6s cubic-bezier(.65,0,.35,1) .8s forwards}
+.js .htop,.js .hbot{opacity:0;animation:up .9s cubic-bezier(.22,.61,.36,1) .4s forwards}
+.js .dots i{animation:blink 2.4s ease-in-out infinite}.js .dots i:nth-child(2){animation-delay:.3s}.js .dots i:nth-child(3){animation-delay:.6s}
+@keyframes draw{to{clip-path:inset(-20% -10% -20% 0)}}
+@keyframes fade{to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.js .stage img{opacity:0;animation:pop 1s cubic-bezier(.22,.61,.36,1) forwards}
+.js .s1{animation-delay:.5s!important}.js .s2{animation-delay:.65s!important}.js .s3{animation-delay:.8s!important}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+.stage img{will-change:translate}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--peri);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.z img{transition:none}.js .rv,.js .word{transform:none!important}.js .sig2,.js .rv,.js .word,.js .reg,.js .sig,.js .htop,.js .hbot,.js .dots i{opacity:1!important;clip-path:none!important;animation:none!important;transition:none!important}.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">KHAMPHOY</a>
+    <div class="links">
+      <a href="#about"><span class="en">About</span><span class="lo">ກ່ຽວກັບຂ້ອຍ</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="lo">ທັກສະ</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="lo">ປະສົບການ</span></a>
+      <a href="#uxui"><span class="en">UX/UI work</span><span class="lo">ຜົນງານ UX/UI</span></a>
+      <a href="#graphics"><span class="en">Graphics</span><span class="lo">ກຣາຟິກ</span></a>
+      <a href="#events"><span class="en">Events</span><span class="lo">ກິດຈະກຳ</span></a>
+      <a href="#contact"><span class="en">Contact Us</span><span class="lo">ຕິດຕໍ່</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-en" type="button" data-l="en" aria-pressed="true">EN</button>
+      <button id="btn-lo" type="button" data-l="lo" aria-pressed="false">ລາວ</button>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="htop wrap" style="width:100%">
+    <small><span class="en">UX/UI Design &amp; Graphic Design</span><span class="lo">ອອກແບບ UX/UI ແລະ ກຣາຟິກ</span></small>
+    <a class="pill" href="#contact"><span class="en">Let's talk</span><span class="lo">ຕິດຕໍ່ຂ້ອຍ</span></a>
+  </div>
+  <div class="hmid">
+    <div class="wbox">
+      <h1 class="word">PORTFOLIO</h1>
+      <span class="reg" aria-hidden="true"></span>
+      <span class="sig" aria-hidden="true">Khamphoy</span>
+    </div>
+  </div>
+  <div class="hbot wrap" style="width:100%">
+    <div class="hinfo">
+      <span class="lab">KHAMPHOY XAYYAVONG</span>
+      <p class="nm"><span class="en">Lead UX/UI Designer</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI</span></p>
+      <p>LaiLaoLab ICT Solutions</p>
+      <p>phoykhamphoy@gmail.com · +856 20 9978 6474</p>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2><span class="en">About me</span><span class="lo">ກ່ຽວກັບຂ້ອຍ</span></h2>
+      <div class="txt">
+        <p class="en">Hello, my name is Khamphoy Xayyavong, and my nickname is Phoy. I graduated from the National University of Laos, Faculty of Engineering, majoring in Information Technology.</p>
+        <p class="en">I interned at Lao Telecommunications Public Company as a UX/UI Designer for 6 weeks, and while studying I took on freelance graphic design work, mostly posters. After graduating, I joined LaiLaoLab ICT Solutions as a UX/UI Designer in 2024 and still work there today, collaborating closely with Product Managers and Developers.</p>
+        <p class="lo">ສະບາຍດີ ຂ້ອຍຊື່ ຄຳພອຍ ໄຊຍະວົງ ຊື່ຫຼິ້ນແມ່ນ ພອຍ ຈົບການສຶກສາຈາກມະຫາວິທະຍາໄລແຫ່ງຊາດ ຄະນະວິສະວະກຳສາດ ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ.</p>
+        <p class="lo">ມີປະສົບການໃນການຝຶກງານຢູ່ທີ່ບໍລິສັດ ລາວໂທລະຄົມມະນາຄົມ ມະຫາຊົນ ໃນຕຳແໜ່ງ UX/UI Design ເປັນເວລາ 6 ອາທິດ ແລະ ໄດ້ຮັບອອກແບບ Graphic Design ໂດຍອອກແບບໂປສເຕີທົ່ວໄປແບບ Freelance ໃນຊ່ວງທີ່ກຳລັງຮຽນ. ຫຼັງຈາກຈົບການສຶກສາ ໄດ້ມາເຮັດວຽກຢູ່ທີ່ LaiLaoLab ICT Solutions ໃນຕຳແໜ່ງ UX/UI Design ຕັ້ງແຕ່ປີ 2024 ຈົນເຖິງປະຈຸບັນ ແລະ ໄດ້ເຮັດວຽກຮ່ວມກັບ Product Manager ແລະ Developer.</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b><span class="en">Education</span><span class="lo">ການສຶກສາ</span></b><span class="en">National University of Laos, Faculty of Engineering, Information Technology</span><span class="lo">ມະຫາວິທະຍາໄລແຫ່ງຊາດ, ຄະນະວິສະວະກຳສາດ, ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ</span></div>
+      <div class="fact"><b><span class="en">Currently</span><span class="lo">ປະຈຸບັນ</span></b><span class="en">UX/UI Designer at LaiLaoLab ICT Solutions, since 2024</span><span class="lo">UX/UI Designer ທີ່ LaiLaoLab ICT Solutions ຕັ້ງແຕ່ປີ 2024</span></div>
+      <div class="fact"><b><span class="en">Tools I use</span><span class="lo">ເຄື່ອງມືທີ່ໃຊ້</span></b>
+        <div class="tools"><img src="img/tools.png" alt="Figma, Adobe XD, Photoshop, Illustrator, Canva, Google Sheets, Google Docs, Microsoft Loop" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2><span class="en">Skills</span><span class="lo">ທັກສະ</span></h2>
+    <div class="skills">
+      <div class="sk"><h3>UX/UI Design</h3><p><span class="en">Clear, easy-to-use screens for web and mobile apps.</span><span class="lo">ອອກແບບໜ້າຈໍເວັບ ແລະ ແອັບ ໃຫ້ໃຊ້ງານງ່າຍ ແລະ ຊັດເຈນ.</span></p></div>
+      <div class="sk"><h3>Graphic Design</h3><p><span class="en">Posters and social posts that catch the eye and help sell the product.</span><span class="lo">ໂປສເຕີ ແລະ ໂພສໂຊຊຽວ ທີ່ດຶງດູດສາຍຕາ ແລະ ຊ່ວຍຂາຍສິນຄ້າ.</span></p></div>
+      <div class="sk"><h3>User Flow</h3><p><span class="en">Mapping each step a user takes before any screen is drawn.</span><span class="lo">ວາງລຳດັບແຕ່ລະຂັ້ນຕອນຂອງຜູ້ໃຊ້ ກ່ອນເລີ່ມອອກແບບໜ້າຈໍ.</span></p></div>
+      <div class="sk"><h3>Wireframing</h3><p><span class="en">Quick page structures to agree on layout and content early.</span><span class="lo">ໂຄງຮ່າງໜ້າຈໍແບບໄວ ເພື່ອຕົກລົງເລື່ອງ Layout ແລະ ເນື້ອຫາແຕ່ເນີ້ນໆ.</span></p></div>
+      <div class="sk"><h3>Usability Testing</h3><p><span class="en">Testing with real users, collecting feedback and refining the UI.</span><span class="lo">ທົດສອບກັບຜູ້ໃຊ້ຈິງ, ເກັບ Feedback ແລະ ປັບປຸງ UI.</span></p></div>
+      <div class="sk"><h3>Prototyping</h3><p><span class="en">Clickable mockups that show how the product works before development.</span><span class="lo">ຕົ້ນແບບທີ່ກົດໃຊ້ໄດ້ ເພື່ອສະແດງການເຮັດວຽກກ່ອນພັດທະນາຈິງ.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2><span class="en">Experience</span><span class="lo">ປະສົບການ</span></h2>
+    <div class="tl">
+      <div class="job"><span class="n">1</span><div><p class="yr">2023 – 2026 · Graphic Design</p><p class="pl"><span class="en">Freelance graphic designer</span><span class="lo">ນັກອອກແບບກຣາຟິກ ແບບ Freelance</span></p></div></div>
+      <div class="job"><span class="n">2</span><div><p class="yr"><span class="en">2023 · UX/UI Designer (Intern)</span><span class="lo">2023 · UX/UI Designer (ຝຶກງານ)</span></p><p class="pl"><span class="en">Lao Telecommunications Public Company</span><span class="lo">ບໍລິສັດ ລາວໂທລະຄົມມະນາຄົມ ມະຫາຊົນ</span></p></div></div>
+      <div class="job"><span class="n">3</span><div><p class="yr"><span class="en">2024 – 2026 · Lead UX/UI Designer</span><span class="lo">2024 – 2026 · ຫົວໜ້ານັກອອກແບບ UX/UI</span></p><p class="pl">LaiLaoLab ICT Solutions</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="uxui">
+  <div class="wrap">
+    <h2><span class="en">UX/UI design projects</span><span class="lo">ໂຄງການອອກແບບ UX/UI</span></h2>
+
+    <article class="proj">
+      <div>
+        <h3><span class="en">State-Owned Enterprise Management System</span><span class="lo">ລະບົບ ຄຸ້ມຄອງວິສາຫະກິດລັດລົງທຶນ</span></h3>
+        <span class="tag"><span class="en">Ministry of Finance</span><span class="lo">ກະຊວງການເງິນ</span></span><span class="tag">Web system</span>
+        <p class="en">A Ministry of Finance system for tracking the annual financial reports of state-owned enterprises. It was the first project I took over. I joined after usability testing had been done, collected the feedback, and refined the UI based on comments from the enterprises using the system for real.</p>
+        <p class="lo">ເປັນລະບົບຂອງກະຊວງການເງິນ ທີ່ໃຊ້ຕິດຕາມການລາຍງານການເງິນປະຈຳປີຂອງລັດວິສາຫະກິດຕ່າງໆ. ໂຄງການນີ້ແມ່ນໂຄງການທຳອິດທີ່ຂ້ອຍໄດ້ຮັບຕໍ່ ເຊິ່ງເຂົ້າມາໃນຊ່ວງທີ່ເຮັດ Usability Testing ແລ້ວ ແລະ ໄດ້ເປັນຄົນເກັບ Feedback ແລະ ປັບແກ້ UI ຕາມຄອມເມັ້ນຈາກລັດວິສາຫະກິດທີ່ໄດ້ນຳໃຊ້ຕົວຈິງ.</p>
+      </div>
+      <div class="pics">
+        <button class="z tall" type="button"><img src="img/i16.jpg" alt="System screens" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i17.jpg" alt="Usability testing session" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i18.jpg" alt="Training with enterprise staff" loading="lazy"></button>
+        <button class="z" type="button" style="grid-column:span 2"><img src="img/i19.jpg" alt="System presentation" loading="lazy"></button>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Move Taxi</h3>
+        <span class="tag">Customer app</span><span class="tag">User Flow</span>
+        <p class="en">A taxi-hailing system. I was responsible for designing the user flow of the Customer app and then turning it into the UI.</p>
+        <p class="lo">ເປັນລະບົບແທັກຊີ ເຊິ່ງຂ້ອຍໄດ້ຮັບຜິດຊອບໃນການອອກແບບ User Flow ຂອງແອັບ Customer ແລ້ວນຳມາອອກແບບເປັນ UI.</p>
+      </div>
+      <div class="pics"><button class="z w" type="button"><img src="img/i14.jpg" alt="Move Taxi app and user flow" loading="lazy"></button></div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>AEON Redesign</h3>
+        <span class="tag">Payment flow</span><span class="tag">Redesign</span>
+        <p class="en">AEON's instalment payment app. The redesign covered only the payment flow: AEON wanted users to keep the familiar table-style layout, while making it possible to pay several contracts or several instalments at once.</p>
+        <p class="lo">ແອັບສຳລັບຈ່າຍຄ່າງວດຂອງ AEON ເຊິ່ງເປັນການ Redesign ພຽງແຕ່ Flow ການຈ່າຍເງິນເທົ່ານັ້ນ. ທາງ AEON ຢາກໃຫ້ຜູ້ໃຊ້ຍັງມີຄວາມລຶ້ງເຄີຍກັບການຈ່າຍແບບເກົ່າທີ່ເປັນຮູບແບບຕາຕະລາງ ແຕ່ຢາກປັບໃຫ້ຜູ້ໃຊ້ສາມາດຈ່າຍຄ່າງວດພ້ອມກັນຫຼາຍສັນຍາ ຫຼື ຫຼາຍງວດໄດ້ພ້ອມກັນ.</p>
+      </div>
+      <div class="pics"><button class="z w" type="button"><img src="img/i20.jpg" alt="AEON payment screens" loading="lazy"></button></div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Move Food Delivery</h3>
+        <span class="tag">Rider app</span><span class="tag">Web admin</span><span class="tag">Wireframe</span>
+        <p class="en">A food ordering app where I was the main designer overseeing the whole project. I designed the wireframes for the Rider app, then went on to design the UI for the Rider app and the web admin.</p>
+        <p class="lo">ເປັນແອັບສັ່ງອາຫານ ເຊິ່ງຂ້ອຍໄດ້ເປັນ Main ຫຼັກໃນການເບິ່ງພາບລວມຂອງໂຄງການນີ້ ແລະ ເປັນຜູ້ອອກແບບ Wireframe ຂອງແອັບ Rider ແລ້ວສືບຕໍ່ອອກແບບ UI ຂອງແອັບ Rider ແລະ Web Admin.</p>
+      </div>
+      <div class="pics"><button class="z" type="button" style="aspect-ratio:1/1"><img src="img/i15.jpg" alt="Food delivery app screens" loading="lazy"></button><button class="z" type="button" style="grid-column:span 2;aspect-ratio:auto"><img src="img/i21.jpg" alt="Rider app wireframes" loading="lazy" style="object-fit:contain;object-position:center"></button></div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Smart ODSC</h3>
+        <span class="tag">Workflow</span><span class="tag">Web admin</span><span class="tag">Icon design</span>
+        <p class="en">A project for the Party Central Organization Committee about submitting government documents. I was the main UI designer, from the workflow through to the UI of a data-heavy web admin, and also designed a distinctive icon set for the web and app.</p>
+        <p class="lo">Smart ODSC ເປັນໂຄງການທີ່ເຮັດໃຫ້ກັບຄະນະຈັດຕັ້ງສູນກາງພັກ ກ່ຽວກັບການຍື່ນເອກະສານທາງພາກລັດ. ຂ້ອຍໄດ້ເປັນ Main UI ໃນການອອກແບບ ຕັ້ງແຕ່ Workflow ຈົນເຖິງ UI ຂອງ Web Admin ທີ່ມີຂໍ້ມູນຈຳນວນຫຼາຍ ແລະ ໄດ້ອອກແບບ Icon ໃຫ້ມີຄວາມເປັນເອກະລັກຂອງ Web ແລະ App.</p>
+      </div>
+      <div class="pics"><button class="z w" type="button"><img src="img/i22.jpg" alt="Smart ODSC web admin and app" loading="lazy"></button></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="graphics">
+  <div class="wrap">
+    <div class="ghead">
+      <h2><span class="en">Graphic design</span><span class="lo">ຜົນງານອອກແບບກຣາຟິກ</span></h2>
+      <p class="gintro"><span class="en">Work grouped by product and series. Hover a card to fan out the designs, and click any piece to see it full size.</span><span class="lo">ຜົນງານແບ່ງຕາມສິນຄ້າ ແລະ ຊຸດໂພສ. ຊີ້ເມົ້າໃສ່ກາດເພື່ອກາງຮູບອອກ ແລະ ກົດທີ່ຮູບເພື່ອເບິ່ງຂະໜາດເຕັມ.</span></p>
+    </div>
+    <div class="pgrid">
+      <article class="pc wide">
+        <div class="fan" style="--w:22cqi;--o:8cqi"><button class="z" type="button" style="--r:-5.0deg;--y:15px;z-index:5"><img src="img/i10.jpg" alt="VARDEXIL Mask promotion" loading="lazy"></button><button class="z" type="button" style="--r:-3.0deg;--y:9px;z-index:7"><img src="img/i30.jpg" alt="VARDEXIL Mask product" loading="lazy"></button><button class="z" type="button" style="--r:-1.0deg;--y:3px;z-index:9"><img src="img/i31.jpg" alt="VARDEXIL Mask benefits" loading="lazy"></button><button class="z" type="button" style="--r:1.0deg;--y:3px;z-index:9"><img src="img/i32.jpg" alt="VARDEXIL Mask pricing" loading="lazy"></button><button class="z" type="button" style="--r:3.0deg;--y:9px;z-index:7"><img src="img/i33.jpg" alt="VARDEXIL Mask features" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:15px;z-index:5"><img src="img/i34.jpg" alt="VARDEXIL Mask ingredients" loading="lazy"></button></div>
+        <div class="pct"><span class="cnt"><span class="en">6 posters</span><span class="lo">6 ໂປສເຕີ</span></span><h3>VARDEXIL Mask</h3><p><span class="en">Ad posters for a face mask brand: promotions, pricing and product benefits.</span><span class="lo">ໂປສເຕີໂຄສະນາສຳລັບແບຣນແຜ່ນມາສໜ້າ: ໂປຣໂມຊັນ, ລາຄາ ແລະ ຈຸດເດັ່ນຂອງສິນຄ້າ.</span></p></div>
+      </article>
+      <article class="pc narrow">
+        <div class="fan" style="--w:32cqi;--o:11cqi"><button class="z" type="button" style="--r:-5.0deg;--y:9px;z-index:7"><img src="img/i11.jpg" alt="CUERIAKE serum" loading="lazy"></button><button class="z" type="button" style="--r:-1.7deg;--y:3px;z-index:9"><img src="img/i35.jpg" alt="CUERIAKE serum promotion" loading="lazy"></button><button class="z" type="button" style="--r:1.7deg;--y:3px;z-index:9"><img src="img/i25.jpg" alt="CUERIAKE water light" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:9px;z-index:7"><img src="img/i36.jpg" alt="CUERIAKE how to use" loading="lazy"></button></div>
+        <div class="pct"><span class="cnt"><span class="en">4 posters</span><span class="lo">4 ໂປສເຕີ</span></span><h3>CUERIAKE</h3><p><span class="en">Skincare posters: serum promotion, product benefits and a how-to-use guide.</span><span class="lo">ໂປສເຕີສິນຄ້າບຳລຸງຜິວ: ໂປຣໂມຊັນເຊລຳ, ຈຸດເດັ່ນຂອງສິນຄ້າ ແລະ ວິທີໃຊ້.</span></p></div>
+      </article>
+      <article class="pc narrow">
+        <div class="fan" style="--w:32cqi;--o:6cqi"><button class="z" type="button" style="--r:-5.0deg;--y:6px;z-index:8"><img src="img/i23.jpg" alt="Post: UI that looks good vs UI that communicates" loading="lazy"></button><button class="z" type="button" style="--r:0.0deg;--y:0px;z-index:10"><img src="img/i24.jpg" alt="Post: the 60-30-10 colour rule" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:6px;z-index:8"><img src="img/i26.jpg" alt="Post: 60-30-10 rule applied to UI" loading="lazy"></button></div>
+        <div class="pct"><span class="cnt"><span class="en">3 posts</span><span class="lo">3 ໂພສ</span></span><h3><span class="en">UI &amp; colour posts</span><span class="lo">ໂພສ UI ແລະ ການໃຊ້ສີ</span></h3><p><span class="en">Why good-looking UI still has to communicate, and how to apply the 60-30-10 colour rule.</span><span class="lo">ເປັນຫຍັງ UI ທີ່ສວຍຍັງຕ້ອງສື່ສານໄດ້ ແລະ ວິທີໃຊ້ກົດສີ 60-30-10.</span></p></div>
+      </article>
+      <article class="pc wide">
+        <div class="fan" style="--w:27cqi;--o:6cqi"><button class="z" type="button" style="--r:-5.0deg;--y:6px;z-index:8"><img src="img/i27.jpg" alt="Post: what is UX writing" loading="lazy"></button><button class="z" type="button" style="--r:0.0deg;--y:0px;z-index:10"><img src="img/i28.jpg" alt="Post: UX writing examples" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:6px;z-index:8"><img src="img/i29.jpg" alt="Post: why UX writing matters" loading="lazy"></button></div>
+        <div class="pct"><span class="cnt"><span class="en">3 posts</span><span class="lo">3 ໂພສ</span></span><h3><span class="en">UX writing posts</span><span class="lo">ໂພສ UX Writing</span></h3><p><span class="en">A short series on what UX writing is, common examples and why it matters.</span><span class="lo">ຊຸດໂພສກ່ຽວກັບ UX Writing ແມ່ນຫຍັງ, ຕົວຢ່າງທີ່ພົບເລື້ອຍ ແລະ ເປັນຫຍັງຈຶ່ງສຳຄັນ.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="events">
+  <div class="wrap">
+    <h2><span class="en">Events and courses for teams</span><span class="lo">ກິດຈະກຳ ແລະ ຄອສສຳລັບທີມ</span></h2>
+    <div class="ev feat">
+      <div class="ftitle">
+        <p class="fn">01</p>
+        <h3>Dev Tour Laos</h3>
+      </div>
+      <div class="fgal">
+        <div class="fcol c1">
+          <button class="z s" type="button"><img src="img/i41.jpg" alt="Dev Tour Laos workshop" loading="lazy" style="object-position:center"></button>
+          <button class="z l" type="button"><img src="img/i42.jpg" alt="Dev Tour Laos team selfie" loading="lazy" style="object-position:45% 85%"></button>
+        </div>
+        <div class="fcol c2">
+          <button class="z l" type="button"><img src="img/i40.jpg" alt="Dev Tour Laos group photo" loading="lazy" style="object-position:center"></button>
+          <button class="z s" type="button"><img src="img/i43.jpg" alt="Dev Tour Laos stage" loading="lazy" style="object-position:center"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ev feat">
+      <div class="ftitle">
+        <p class="fn">02</p>
+        <h3>JubMue Design 2</h3>
+      </div>
+      <div class="fgal jm">
+        <button class="z pano" type="button"><img src="img/jm_pano.jpg" alt="JubMue Design 2 group photo, 14 March 2026" loading="lazy" style="object-position:center"></button>
+        <div class="trio">
+          <button class="z" type="button"><img src="img/i44.jpg" alt="Certificate presentation" loading="lazy" style="object-position:center 40%"></button>
+          <button class="z" type="button"><img src="img/i45.jpg" alt="Participants working" loading="lazy" style="object-position:center"></button>
+          <button class="z" type="button"><img src="img/i46.jpg" alt="Workshop room" loading="lazy" style="object-position:center"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ev feat">
+      <div class="ftitle">
+        <p class="fn">03</p>
+        <h3>Design Thinking</h3>
+      </div>
+      <div class="fgal jm">
+        <button class="z pano" type="button"><img src="img/dt_pano.jpg" alt="Design Thinking for NewGen Leaders Workshop group photo" loading="lazy" style="object-position:center"></button>
+        <div class="trio">
+          <button class="z" type="button"><img src="img/i49.jpg" alt="Speakers on stage" loading="lazy" style="object-position:center"></button>
+          <button class="z" type="button"><img src="img/i50.jpg" alt="Speakers presenting" loading="lazy" style="object-position:center"></button>
+          <button class="z" type="button"><img src="img/i51.jpg" alt="Team on stage" loading="lazy" style="object-position:center"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ev">
+      <h3><span class="en">Courses for teams</span><span class="lo">ຄອສສຳລັບທີມ</span></h3>
+      <div class="eg six">
+        <button class="z" type="button"><img src="img/i54.jpg" alt="Team course" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i55.jpg" alt="Team course" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i56.jpg" alt="Team course" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i57.jpg" alt="Team course" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i58.jpg" alt="Team course" loading="lazy"></button>
+        <button class="z" type="button"><img src="img/i59.jpg" alt="Team course" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="ctop"><small>KHAMPHOY</small><span class="pill2">Portfolio 2026</span></div>
+    <div class="cwrap">
+      <div class="cleft">
+        <h2 class="ch"><span class="en">CONTACT US</span><span class="lo">ຕິດຕໍ່ພວກເຮົາ</span></h2>
+        <dl class="rows">
+          <div class="row"><dt><span class="en">PHONE :</span><span class="lo">ເບີໂທ :</span></dt><dd><a href="tel:+8562099786474">+856 20 9978 6474</a></dd></div>
+          <div class="row"><dt><span class="en">EMAIL :</span><span class="lo">ອີເມວ :</span></dt><dd><a href="mailto:phoykhamphoy@gmail.com">phoykhamphoy@gmail.com</a></dd></div>
+          <div class="row"><dt><span class="en">WORK :</span><span class="lo">ບ່ອນເຮັດວຽກ :</span></dt><dd>LaiLaoLab ICT Solutions<br><span class="en">Lead UX/UI Designer</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI</span></dd></div>
+        </dl>
+      </div>
+      <div class="cright">
+        <div class="photo"><img src="img/me.jpg" alt="Khamphoy Xayyavong" loading="lazy"></div>
+        <span class="sig2" aria-hidden="true">Khamphoy</span>
+        <div class="side">
+          <span class="bc" aria-hidden="true"></span>
+          <div class="vt"><b>KHAMPHOY XAYYAVONG</b><small>UX/UI &amp; Graphic Designer</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span class="en">© 2026 Khamphoy Xayyavong · UX/UI &amp; Graphic Designer</span><span class="lo">© 2026 ຄຳພອຍ ໄຊຍະວົງ · ນັກອອກແບບ UX/UI ແລະ ກຣາຟິກ</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img id="lbimg" alt="">
+  <button class="x" id="lbx" type="button" aria-label="Close">×</button>
+  <button class="pv" id="lbp" type="button" aria-label="Previous">‹</button>
+  <button class="nx" id="lbn" type="button" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+  const root=document.documentElement;
+  const setLang=l=>{
+    root.dataset.lang=l;root.lang=l;
+    for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+    try{localStorage.setItem('kp-lang',l)}catch(e){}
+  };
+  let saved=null;try{saved=localStorage.getItem('kp-lang')}catch(e){}
+  if(saved==='lo'||saved==='en')setLang(saved);
+  for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduce){
+    root.classList.add('js');
+    const sel='.gintro,section h2,.about .txt,.fact,.sk,.thumbs .z,.job,.proj>div,.pics .z,.pc,.ev h3,.eg .z,.fcol .z,.ftitle,.jm .z,.ch,.row,.photo';
+    const els=[...document.querySelectorAll(sel)];
+    const groups=new Map();
+    for(const el of els){const k=el.parentElement;const n=groups.get(k)||0;groups.set(k,n+1);el.style.setProperty('--d',Math.min(n,7)*0.08+'s');el.classList.add('rv')}
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -40px 0px',threshold:0});
+    els.forEach(el=>io.observe(el));
+    setTimeout(()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),50);
+    const bar=document.getElementById('bar'),imgs=[...document.querySelectorAll('.stage img')];
+    let tick=false;
+    const onScroll=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?y/h:0)+')';if(y>=h-120)els.forEach(el=>el.classList.add('in'));
+      if(y<900)imgs.forEach((im,i)=>{im.style.translate='0 '+(-(y*(0.06+i*0.04))).toFixed(1)+'px'})};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  }
+  const car=document.getElementById('car');
+  if(car){
+  const origs=[...car.children];
+  origs.forEach(o=>{const c=o.cloneNode(true);c.classList.add('zc');c.classList.remove('rv','in');c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.addEventListener('click',()=>o.click());car.appendChild(c)});
+  const setW=()=>car.children[origs.length].offsetLeft-origs[0].offsetLeft;
+  const jump=dx=>{car.style.scrollBehavior='auto';car.style.scrollSnapType='none';car.scrollLeft+=dx;car.offsetWidth;car.style.scrollSnapType='';car.style.scrollBehavior=''};
+  const cardW=()=>origs[0].getBoundingClientRect().width+16;
+  const step=d=>{const W=setW();
+    if(d>0&&car.scrollLeft>=W-2)jump(-W);
+    if(d<0&&car.scrollLeft<=2)jump(W);
+    car.scrollBy({left:d*cardW(),behavior:'smooth'})};
+  let idle;car.addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{const W=setW();if(car.scrollLeft>=W-2)jump(-W)},180)},{passive:true});
+  let paused=false,resume;
+  const pause=()=>{paused=true;clearTimeout(resume)};
+  const play=()=>{clearTimeout(resume);resume=setTimeout(()=>{paused=false},1500)};
+  car.addEventListener('mouseenter',pause);car.addEventListener('mouseleave',play);
+  car.addEventListener('focusin',pause);car.addEventListener('focusout',play);
+  car.addEventListener('touchstart',pause,{passive:true});car.addEventListener('touchend',play,{passive:true});
+  const autoOk=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(autoOk)setInterval(()=>{if(!paused&&!document.hidden&&!document.getElementById('lb').classList.contains('on'))step(1)},3000);
+  document.getElementById('car-prev').addEventListener('click',()=>{step(-1);pause();play()});
+  document.getElementById('car-next').addEventListener('click',()=>{step(1);pause();play()});
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  }
+  const items=[...document.querySelectorAll('.z:not(.zc)')];
+  const lb=document.getElementById('lb'),img=document.getElementById('lbimg');
+  let cur=0,last=null;
+  const show=i=>{cur=(i+items.length)%items.length;const s=items[cur].querySelector('img');img.src=s.src;img.alt=s.alt};
+  const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.getElementById('lbx').focus()};
+  const close=()=>{lb.classList.remove('on');if(last)last.focus()};
+  items.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
+  document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbp').addEventListener('click',e=>{e.stopPropagation();show(cur-1)});
+  document.getElementById('lbn').addEventListener('click',e=>{e.stopPropagation();show(cur+1)});
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft')show(cur-1);
+    if(e.key==='ArrowRight')show(cur+1);
+  });
+}
+</script>
+</body>
+</html>
