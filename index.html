@@ -6,7 +6,7 @@
 <title>Khamphoy Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;800&family=Noto+Sans+Lao:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sarabun:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;800&family=Noto+Sans+Lao:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a designer's personal portfolio, confident and tidy
    IDEA the printed portfolio deck itself: navy poster type, folded-corner triangles, pastel periwinkle panels
@@ -19,23 +19,28 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Lao",system-ui,sans-serif;overflow-x:clip}
 :root[data-lang=lo] body{font-family:"Noto Sans Lao",Inter,system-ui,sans-serif;line-height:1.75}
-:root[data-lang=lo] .en,:root:not([data-lang=lo]) .lo{display:none!important}
+:root:not([data-lang=lo]) .lo,:root:not([data-lang=th]) .th,:root[data-lang=lo] .en,:root[data-lang=th] .en{display:none!important}
+:root[data-lang=th] body{font-family:Sarabun,Inter,system-ui,sans-serif;line-height:1.7}
+.th{font-family:Sarabun,Inter,sans-serif}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+:root{--gut:clamp(16px,12.5vw,180px)}
+.wrap{max-width:none;margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:var(--gut)}
 h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 28px;font-weight:800;text-wrap:balance}
 h3{font-size:22px;line-height:1.25;margin:0 0 8px;font-weight:800}
 p{margin:0 0 14px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px var(--gut);flex-wrap:wrap}
 .logo{font:400 28px/1 "Bebas Neue",Impact,sans-serif;text-decoration:none;letter-spacing:.01em}
 .links{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1;font-size:15px;font-weight:500}
 .links a{text-decoration:none;color:var(--soft);padding:6px 0}
 .links a:hover{color:var(--ink)}
 .lang{display:flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden}
-.lang button{font:600 14px/1 Inter,"Noto Sans Lao",sans-serif;border:0;background:transparent;color:var(--ink);padding:0 16px;min-height:40px;cursor:pointer}
+.lang button{font:600 14px/1 Inter,"Noto Sans Lao",Sarabun,sans-serif;border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.flag{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
+.lang button+button{border-left:1px solid var(--line)}
 .lang button[aria-pressed=true]{background:var(--navy);color:#fff}
 .lang button:focus-visible,.btn:focus-visible,.z:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
 /* hero */
@@ -46,7 +51,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .pill:hover{border-color:var(--navy);background:var(--navy);color:#fff}
 .hmid{display:grid;place-items:center;padding-block:clamp(40px,8vw,90px)}
 .wbox{position:relative;display:inline-block}
-.word{font:400 clamp(88px,20vw,300px)/.82 "Bebas Neue",Impact,sans-serif;margin:0;letter-spacing:-.005em;color:#141414}
+.word{font:400 clamp(56px,min(20vw,(100vw - 2 * var(--gut)) / 3.9),300px)/.82 "Bebas Neue",Impact,sans-serif;margin:0;letter-spacing:-.005em;color:#141414}
 .reg{position:absolute;top:.02em;right:-.5em;font:500 clamp(18px,3vw,40px)/1 Inter,sans-serif;width:1.25em;height:1.25em;border:2px solid #141414;border-radius:50%;display:grid;place-items:center;color:#141414}
 .reg::after{content:"R";font-size:.62em}
 .sig{position:absolute;left:21%;top:34%;font:400 clamp(56px,12vw,170px)/1 "Mrs Saint Delafield",cursive;color:#d6334a;transform:rotate(-24deg);transform-origin:left bottom;white-space:nowrap;pointer-events:none;padding:0 .3em}
@@ -90,6 +95,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .job .n{font:400 clamp(48px,5.5vw,72px)/1 "Bebas Neue",Impact,sans-serif;color:var(--peri)}
 .job .yr{font-weight:800;font-size:clamp(17px,2vw,22px);margin:0}
 .job .pl{margin:0;color:var(--soft)}
+.job.r{grid-template-columns:minmax(0,1fr) auto;text-align:right;padding:18px 28px 18px 36px}
+.job.r .n{order:2}
 /* projects */
 .alt{background:#fff;border-top:1px solid var(--line)}
 #experience,#graphics,#about{border-top:1px solid var(--line)}
@@ -108,23 +115,26 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .ghead{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,48px)}
 .ghead h2{margin:0}
 .gintro{margin:0;color:var(--soft);font-size:17px;max-width:60ch}
-.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.pc{background:#f2f3f6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
-.pc.wide{grid-column:span 3}.pc.narrow{grid-column:span 2}
-.fan{display:flex;justify-content:center;align-items:center;padding:clamp(28px,4vw,44px) 5cqi 14px;flex:1}
-.fan .z{flex:none;width:var(--w);aspect-ratio:auto;height:auto;margin-left:calc(var(--o) * -1);transform:translateY(var(--y)) rotate(var(--r));box-shadow:0 14px 26px -14px rgba(20,20,20,.45);border-radius:8px;transition:transform .5s cubic-bezier(.22,.61,.36,1),margin .5s cubic-bezier(.22,.61,.36,1),box-shadow .3s;position:relative;translate:none}
-.fan .z:first-child{margin-left:0}
-.fan .z img{height:auto;object-fit:contain}
-.pc:hover .fan .z{margin-left:calc(var(--o) * -0.35);transform:translateY(0) rotate(0)}
-.pc:hover .fan .z:first-child{margin-left:0}
-.fan .z:hover{z-index:20!important;transform:translateY(-10px) scale(1.06)!important;box-shadow:0 24px 36px -16px rgba(20,20,20,.55);translate:none}
-.pct{padding:6px 24px 24px}
-.pct h3{font-size:clamp(20px,2vw,24px);margin:10px 0 6px}
-.pct p{margin:0;color:var(--soft);font-size:15px;max-width:52ch}
-.cnt{display:inline-block;font-size:12px;font-weight:600;color:var(--navy);background:#fff;border-radius:999px;padding:3px 10px}
+.gs{padding-block:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.gs:first-of-type{border-top:0;padding-top:0}
+.gsh{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:6px 14px;margin-bottom:20px}
+.gsh h3{font-size:clamp(30px,3vw,40px);line-height:1;margin:0}
+.gsh p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px;max-width:70ch}
+.cnt{display:inline-block;font-size:12px;font-weight:600;color:var(--navy);background:var(--pale);border-radius:999px;padding:3px 10px}
+.mq{overflow:hidden;padding-block:10px 18px}
+.mq.run{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.trk{display:flex;width:max-content}
+.trk .z{flex:none;width:auto;height:clamp(220px,24vw,320px);margin-right:16px;border-radius:10px;background:#f2f3f6}
+.trk .z img{width:auto;height:100%;object-fit:contain}
+.trk .zc{display:none}
+.mq.run .zc{display:block}
+.mq.run .trk{animation:mq var(--dur,40s) linear infinite}
+.mq.run:hover .trk,.mq.run:focus-within .trk,.lbon .mq.run .trk{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
 .z{transition:box-shadow .35s,translate .35s}
 .z:hover{translate:0 -6px;box-shadow:0 22px 34px -20px rgba(29,37,71,.55)}
-@media(max-width:800px){.pgrid{grid-template-columns:minmax(0,1fr)}.pc.wide,.pc.narrow{grid-column:auto}.ghead{grid-template-columns:minmax(0,1fr)}.gintro{justify-self:start}}
+@media(max-width:600px){.trk .z{height:200px;margin-right:10px}}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq.run .trk{animation:none}.mq.run .zc{display:none}.mq.run{-webkit-mask:none;mask:none}}
 /* events */
 .ev{margin-bottom:40px}
 .ev h3{font-size:clamp(22px,2.6vw,30px)}
@@ -162,7 +172,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .js .sig2{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .4s}
 .js .photo.in~.sig2{clip-path:inset(-20% -10% -20% 0)}
 
-footer{background:#fff;color:var(--soft);font-size:14px;padding:16px max(5vw,16px);border-top:1px solid var(--line)}
+footer{background:#fff;color:var(--soft);font-size:14px;padding:16px var(--gut);border-top:1px solid var(--line)}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:56px}
 .ftitle{position:sticky;top:96px}
 .fn{font:400 clamp(88px,10vw,150px)/.85 "Bebas Neue",sans-serif;margin:0 0 14px;color:#141414;letter-spacing:.01em}
@@ -188,8 +198,11 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
 .feat h3{font-size:clamp(24px,2.2vw,30px);color:var(--soft)}
 .ev h3{font-size:clamp(26px,2.6vw,34px)}
 .job .yr{font-size:clamp(24px,2.4vw,32px);line-height:1.05}
-:root[data-lang=lo] h2 .lo,:root[data-lang=lo] h3 .lo,:root[data-lang=lo] .job .yr .lo{font-family:"Noto Sans Lao",sans-serif;font-weight:800;font-size:.72em;letter-spacing:0;line-height:1.3}
-:root[data-lang=lo] .ch .lo{font-size:1em}
+:root[data-lang=lo] h2 .lo,:root[data-lang=lo] h3 .lo,:root[data-lang=lo] .job .yr .lo,:root[data-lang=th] h2 .th,:root[data-lang=th] h3 .th,:root[data-lang=th] .job .yr .th{font-family:"Noto Sans Lao",sans-serif;font-weight:800;font-size:.72em;letter-spacing:0;line-height:1.3}
+:root[data-lang=lo] .ch .lo,:root[data-lang=th] .ch .th{font-size:1em}
+:root[data-lang=th] h2 .th,:root[data-lang=th] h3 .th,:root[data-lang=th] .job .yr .th{font-family:Sarabun,sans-serif}
+:root[data-lang=th] .ch{font:800 clamp(40px,5.5vw,72px)/1.1 Sarabun,sans-serif}
+:root[data-lang=th] .row dt{font:700 16px/1.4 Sarabun,sans-serif}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(10,13,30,.92);display:none;align-items:center;justify-content:center;padding:56px 64px}
 .lb.on{display:flex}
@@ -197,7 +210,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
 .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
 .lb .x{top:10px;right:10px}.lb .pv{left:8px;top:50%}.lb .nx{right:8px;top:50%}
 @media(max-width:900px){.series,.series.rev{grid-template-columns:minmax(0,1fr)}.series.rev .sinfo{order:0}.ghead{grid-template-columns:minmax(0,1fr)}.gintro{justify-self:start}.zig{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.proj{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.eg.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.hero{min-height:72svh}.hmid{padding-block:64px}.wbox{margin-right:.5em}.hbot{flex-direction:column;align-items:flex-start}.dots{display:none}.reg{right:-.55em}.hgrid{grid-template-columns:minmax(0,1fr)}.stage{order:-1;border-radius:20px;margin-bottom:6px}.links{display:none}.job{border-radius:24px;padding:16px 20px;gap:14px}.cwrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}.lb{padding:56px 8px}}
+@media(max-width:700px){.hero{min-height:72svh}.hmid{padding-block:64px}.wbox{margin-right:.5em}.hbot{flex-direction:column;align-items:flex-start}.dots{display:none}.reg{right:-.55em}.hgrid{grid-template-columns:minmax(0,1fr)}.stage{order:-1;border-radius:20px;margin-bottom:6px}.links{display:none}.job,.job.r{border-radius:24px;padding:16px 20px;gap:14px}.cwrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}.lb{padding:56px 8px}}
 @media(max-width:480px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .big{grid-column:auto;grid-row:auto}.car .z{flex-basis:72%}.pics,.eg{grid-template-columns:repeat(2,minmax(0,1fr))}.eg{grid-auto-rows:120px}.eg .big,.eg .wd{grid-column:1/-1}.btn.o{margin:10px 0 0}}
 /* scroll motion */
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
@@ -226,25 +239,26 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="#top">KHAMPHOY</a>
     <div class="links">
-      <a href="#about"><span class="en">About</span><span class="lo">ກ່ຽວກັບຂ້ອຍ</span></a>
-      <a href="#skills"><span class="en">Skills</span><span class="lo">ທັກສະ</span></a>
-      <a href="#experience"><span class="en">Experience</span><span class="lo">ປະສົບການ</span></a>
-      <a href="#uxui"><span class="en">UX/UI work</span><span class="lo">ຜົນງານ UX/UI</span></a>
-      <a href="#graphics"><span class="en">Graphics</span><span class="lo">ກຣາຟິກ</span></a>
-      <a href="#events"><span class="en">Events</span><span class="lo">ກິດຈະກຳ</span></a>
-      <a href="#contact"><span class="en">Contact Us</span><span class="lo">ຕິດຕໍ່</span></a>
+      <a href="#about"><span class="en">About</span><span class="lo">ກ່ຽວກັບຂ້ອຍ</span><span class="th">เกี่ยวกับฉัน</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="lo">ທັກສະ</span><span class="th">ทักษะ</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="lo">ປະສົບການ</span><span class="th">ประสบการณ์</span></a>
+      <a href="#uxui"><span class="en">UX/UI work</span><span class="lo">ຜົນງານ UX/UI</span><span class="th">ผลงาน UX/UI</span></a>
+      <a href="#graphics"><span class="en">Graphics</span><span class="lo">ກຣາຟິກ</span><span class="th">กราฟิก</span></a>
+      <a href="#events"><span class="en">Events</span><span class="lo">ກິດຈະກຳ</span><span class="th">กิจกรรม</span></a>
+      <a href="#contact"><span class="en">Contact Us</span><span class="lo">ຕິດຕໍ່</span><span class="th">ติดต่อ</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
-      <button id="btn-en" type="button" data-l="en" aria-pressed="true">EN</button>
-      <button id="btn-lo" type="button" data-l="lo" aria-pressed="false">ລາວ</button>
+      <button id="btn-en" type="button" data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fuk2"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fuk)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fuk2)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button>
+      <button id="btn-lo" type="button" data-l="lo" aria-pressed="false"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#CE1126"/><rect y="10" width="60" height="20" fill="#002868"/><circle cx="30" cy="20" r="8" fill="#fff"/></svg>ລາວ</button>
+      <button id="btn-th" type="button" data-l="th" aria-pressed="false"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#A51931"/><rect y="6.67" width="60" height="26.67" fill="#F4F5F8"/><rect y="13.33" width="60" height="13.33" fill="#2D2A4A"/></svg>ไทย</button>
     </div>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="htop wrap" style="width:100%">
-    <small><span class="en">UX/UI Design &amp; Graphic Design</span><span class="lo">ອອກແບບ UX/UI ແລະ ກຣາຟິກ</span></small>
-    <a class="pill" href="#contact"><span class="en">Let's talk</span><span class="lo">ຕິດຕໍ່ຂ້ອຍ</span></a>
+    <small><span class="en">UX/UI Design &amp; Graphic Design</span><span class="lo">ອອກແບບ UX/UI ແລະ ກຣາຟິກ</span><span class="th">ออกแบบ UX/UI และกราฟิก</span></small>
+    <a class="pill" href="#contact"><span class="en">Let's talk</span><span class="lo">ຕິດຕໍ່ຂ້ອຍ</span><span class="th">ติดต่อฉัน</span></a>
   </div>
   <div class="hmid">
     <div class="wbox">
@@ -256,9 +270,9 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
   <div class="hbot wrap" style="width:100%">
     <div class="hinfo">
       <span class="lab">KHAMPHOY XAYYAVONG</span>
-      <p class="nm"><span class="en">Lead UX/UI Designer</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI</span></p>
+      <p class="nm"><span class="en">Lead UX/UI Designer</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI</span><span class="th">หัวหน้านักออกแบบ UX/UI</span></p>
       <p>LaiLaoLab ICT Solutions</p>
-      <p>phoykhamphoy@gmail.com · +856 20 9978 6474</p>
+      <p><span style="white-space:nowrap">phoykhamphoy@gmail.com</span> · <span style="white-space:nowrap">+856 20 9978 6474</span></p>
     </div>
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
@@ -267,18 +281,18 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <h2><span class="en">About me</span><span class="lo">ກ່ຽວກັບຂ້ອຍ</span></h2>
+      <h2><span class="en">About me</span><span class="lo">ກ່ຽວກັບຂ້ອຍ</span><span class="th">เกี่ยวกับฉัน</span></h2>
       <div class="txt">
-        <p class="en">Hello, my name is Khamphoy Xayyavong, and my nickname is Phoy. I graduated from the National University of Laos, Faculty of Engineering, majoring in Information Technology.</p>
-        <p class="en">I interned at Lao Telecommunications Public Company as a UX/UI Designer for 6 weeks, and while studying I took on freelance graphic design work, mostly posters. After graduating, I joined LaiLaoLab ICT Solutions as a UX/UI Designer in 2024 and still work there today, collaborating closely with Product Managers and Developers.</p>
-        <p class="lo">ສະບາຍດີ ຂ້ອຍຊື່ ຄຳພອຍ ໄຊຍະວົງ ຊື່ຫຼິ້ນແມ່ນ ພອຍ ຈົບການສຶກສາຈາກມະຫາວິທະຍາໄລແຫ່ງຊາດ ຄະນະວິສະວະກຳສາດ ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ.</p>
-        <p class="lo">ມີປະສົບການໃນການຝຶກງານຢູ່ທີ່ບໍລິສັດ ລາວໂທລະຄົມມະນາຄົມ ມະຫາຊົນ ໃນຕຳແໜ່ງ UX/UI Design ເປັນເວລາ 6 ອາທິດ ແລະ ໄດ້ຮັບອອກແບບ Graphic Design ໂດຍອອກແບບໂປສເຕີທົ່ວໄປແບບ Freelance ໃນຊ່ວງທີ່ກຳລັງຮຽນ. ຫຼັງຈາກຈົບການສຶກສາ ໄດ້ມາເຮັດວຽກຢູ່ທີ່ LaiLaoLab ICT Solutions ໃນຕຳແໜ່ງ UX/UI Design ຕັ້ງແຕ່ປີ 2024 ຈົນເຖິງປະຈຸບັນ ແລະ ໄດ້ເຮັດວຽກຮ່ວມກັບ Product Manager ແລະ Developer.</p>
+        <p class="en">Hi, I'm Khamphoy Xayyavong, or Phoy. I have been Lead UX/UI Designer at LaiLaoLab ICT Solutions since 2024, designing systems and apps for both government and private clients, including the Ministry of Finance's state-owned enterprise system, Smart ODSC, Move Taxi, Move Food Delivery and AEON. I work closely with Product Managers and Developers through every stage: user flows, wireframes, UI design, usability testing with real users, and refining the product based on their feedback.</p>
+        <p class="en">Alongside this, I have worked as a freelance graphic designer since 2023, creating posters and product ads. Before that, I interned as a UX/UI Designer at Lao Telecommunications Public Company for 6 weeks. I graduated from the National University of Laos, Faculty of Engineering, majoring in Information Technology.</p>
+        <p class="lo">ສະບາຍດີ ຂ້ອຍຊື່ ຄຳພອຍ ໄຊຍະວົງ ຊື່ຫຼິ້ນ ພອຍ. ປັດຈຸບັນເປັນຫົວໜ້ານັກອອກແບບ UX/UI (Lead UX/UI Designer) ຢູ່ LaiLaoLab ICT Solutions ຕັ້ງແຕ່ປີ 2024 ໂດຍຮັບຜິດຊອບອອກແບບລະບົບ ແລະ ແອັບພລິເຄຊັນໃຫ້ກັບທັງພາກລັດ ແລະ ເອກະຊົນ ເຊັ່ນ ລະບົບຄຸ້ມຄອງວິສາຫະກິດລັດລົງທຶນຂອງກະຊວງການເງິນ, Smart ODSC, Move Taxi, Move Food Delivery ແລະ AEON. ເຮັດວຽກຮ່ວມກັບ Product Manager ແລະ Developer ຢ່າງໃກ້ຊິດໃນທຸກຂັ້ນຕອນ ຕັ້ງແຕ່ການວາງ User Flow, Wireframe, ອອກແບບ UI, ທົດສອບກັບຜູ້ໃຊ້ຈິງ ຈົນເຖິງການປັບປຸງຕາມ Feedback.</p><p class="th">สวัสดี ฉันชื่อ คำพอย ไซยะวง ชื่อเล่น พอย ปัจจุบันเป็นหัวหน้านักออกแบบ UX/UI (Lead UX/UI Designer) ที่ LaiLaoLab ICT Solutions ตั้งแต่ปี 2024 รับผิดชอบออกแบบระบบและแอปพลิเคชันให้ทั้งภาครัฐและเอกชน เช่น ระบบบริหารจัดการรัฐวิสาหกิจของกระทรวงการเงิน, Smart ODSC, Move Taxi, Move Food Delivery และ AEON ทำงานร่วมกับ Product Manager และ Developer อย่างใกล้ชิดในทุกขั้นตอน ตั้งแต่การวาง User Flow, Wireframe, ออกแบบ UI, ทดสอบกับผู้ใช้จริง จนถึงการปรับปรุงตาม Feedback</p>
+        <p class="lo">ນອກຈາກນີ້ ຍັງມີປະສົບການອອກແບບ Graphic Design ແບບ Freelance ຕັ້ງແຕ່ປີ 2023 ເຊັ່ນ ໂປສເຕີ ແລະ ສື່ໂຄສະນາສິນຄ້າ. ກ່ອນໜ້ານັ້ນ ໄດ້ຝຶກງານໃນຕຳແໜ່ງ UX/UI Designer ທີ່ບໍລິສັດ ລາວໂທລະຄົມມະນາຄົມ ມະຫາຊົນ ເປັນເວລາ 6 ອາທິດ. ຈົບການສຶກສາຈາກມະຫາວິທະຍາໄລແຫ່ງຊາດ ຄະນະວິສະວະກຳສາດ ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ.</p><p class="th">นอกจากนี้ยังมีประสบการณ์ออกแบบกราฟิกแบบฟรีแลนซ์ตั้งแต่ปี 2023 เช่น โปสเตอร์และสื่อโฆษณาสินค้า ก่อนหน้านั้นเคยฝึกงานในตำแหน่ง UX/UI Designer ที่บริษัท ลาวโทรคมนาคม มหาชน เป็นเวลา 6 สัปดาห์ และจบการศึกษาจากมหาวิทยาลัยแห่งชาติลาว คณะวิศวกรรมศาสตร์ สาขาเทคโนโลยีสารสนเทศ</p>
       </div>
     </div>
     <div class="facts">
-      <div class="fact"><b><span class="en">Education</span><span class="lo">ການສຶກສາ</span></b><span class="en">National University of Laos, Faculty of Engineering, Information Technology</span><span class="lo">ມະຫາວິທະຍາໄລແຫ່ງຊາດ, ຄະນະວິສະວະກຳສາດ, ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ</span></div>
-      <div class="fact"><b><span class="en">Currently</span><span class="lo">ປະຈຸບັນ</span></b><span class="en">UX/UI Designer at LaiLaoLab ICT Solutions, since 2024</span><span class="lo">UX/UI Designer ທີ່ LaiLaoLab ICT Solutions ຕັ້ງແຕ່ປີ 2024</span></div>
-      <div class="fact"><b><span class="en">Tools I use</span><span class="lo">ເຄື່ອງມືທີ່ໃຊ້</span></b>
+      <div class="fact"><b><span class="en">Education</span><span class="lo">ການສຶກສາ</span><span class="th">การศึกษา</span></b><span class="en">National University of Laos, Faculty of Engineering, Information Technology</span><span class="lo">ມະຫາວິທະຍາໄລແຫ່ງຊາດ, ຄະນະວິສະວະກຳສາດ, ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ</span><span class="th">มหาวิทยาลัยแห่งชาติลาว, คณะวิศวกรรมศาสตร์, สาขาเทคโนโลยีสารสนเทศ</span></div>
+      <div class="fact"><b><span class="en">Currently</span><span class="lo">ປະຈຸບັນ</span><span class="th">ปัจจุบัน</span></b><span class="en">Lead UX/UI Designer at LaiLaoLab ICT Solutions, since 2024</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI ທີ່ LaiLaoLab ICT Solutions ຕັ້ງແຕ່ປີ 2024</span><span class="th">หัวหน้านักออกแบบ UX/UI ที่ LaiLaoLab ICT Solutions ตั้งแต่ปี 2024</span></div>
+      <div class="fact"><b><span class="en">Tools I use</span><span class="lo">ເຄື່ອງມືທີ່ໃຊ້</span><span class="th">เครื่องมือที่ใช้</span></b>
         <div class="tools"><img src="img/tools.png" alt="Figma, Adobe XD, Photoshop, Illustrator, Canva, Google Sheets, Google Docs, Microsoft Loop" loading="lazy"></div>
       </div>
     </div>
@@ -287,39 +301,39 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
 
 <section class="band alt" id="skills">
   <div class="wrap">
-    <h2><span class="en">Skills</span><span class="lo">ທັກສະ</span></h2>
+    <h2><span class="en">Skills</span><span class="lo">ທັກສະ</span><span class="th">ทักษะ</span></h2>
     <div class="skills">
-      <div class="sk"><h3>UX/UI Design</h3><p><span class="en">Clear, easy-to-use screens for web and mobile apps.</span><span class="lo">ອອກແບບໜ້າຈໍເວັບ ແລະ ແອັບ ໃຫ້ໃຊ້ງານງ່າຍ ແລະ ຊັດເຈນ.</span></p></div>
-      <div class="sk"><h3>Graphic Design</h3><p><span class="en">Posters and social posts that catch the eye and help sell the product.</span><span class="lo">ໂປສເຕີ ແລະ ໂພສໂຊຊຽວ ທີ່ດຶງດູດສາຍຕາ ແລະ ຊ່ວຍຂາຍສິນຄ້າ.</span></p></div>
-      <div class="sk"><h3>User Flow</h3><p><span class="en">Mapping each step a user takes before any screen is drawn.</span><span class="lo">ວາງລຳດັບແຕ່ລະຂັ້ນຕອນຂອງຜູ້ໃຊ້ ກ່ອນເລີ່ມອອກແບບໜ້າຈໍ.</span></p></div>
-      <div class="sk"><h3>Wireframing</h3><p><span class="en">Quick page structures to agree on layout and content early.</span><span class="lo">ໂຄງຮ່າງໜ້າຈໍແບບໄວ ເພື່ອຕົກລົງເລື່ອງ Layout ແລະ ເນື້ອຫາແຕ່ເນີ້ນໆ.</span></p></div>
-      <div class="sk"><h3>Usability Testing</h3><p><span class="en">Testing with real users, collecting feedback and refining the UI.</span><span class="lo">ທົດສອບກັບຜູ້ໃຊ້ຈິງ, ເກັບ Feedback ແລະ ປັບປຸງ UI.</span></p></div>
-      <div class="sk"><h3>Prototyping</h3><p><span class="en">Clickable mockups that show how the product works before development.</span><span class="lo">ຕົ້ນແບບທີ່ກົດໃຊ້ໄດ້ ເພື່ອສະແດງການເຮັດວຽກກ່ອນພັດທະນາຈິງ.</span></p></div>
+      <div class="sk"><h3>UX/UI Design</h3><p><span class="en">Clear, easy-to-use screens for web and mobile apps.</span><span class="lo">ອອກແບບໜ້າຈໍເວັບ ແລະ ແອັບ ໃຫ້ໃຊ້ງານງ່າຍ ແລະ ຊັດເຈນ.</span><span class="th">ออกแบบหน้าจอเว็บและแอปให้ใช้งานง่ายและชัดเจน</span></p></div>
+      <div class="sk"><h3>Graphic Design</h3><p><span class="en">Posters and social posts that catch the eye and help sell the product.</span><span class="lo">ໂປສເຕີ ແລະ ໂພສໂຊຊຽວ ທີ່ດຶງດູດສາຍຕາ ແລະ ຊ່ວຍຂາຍສິນຄ້າ.</span><span class="th">โปสเตอร์และโพสต์โซเชียลที่ดึงดูดสายตาและช่วยขายสินค้า</span></p></div>
+      <div class="sk"><h3>User Flow</h3><p><span class="en">Mapping each step a user takes before any screen is drawn.</span><span class="lo">ວາງລຳດັບແຕ່ລະຂັ້ນຕອນຂອງຜູ້ໃຊ້ ກ່ອນເລີ່ມອອກແບບໜ້າຈໍ.</span><span class="th">วางลำดับแต่ละขั้นตอนของผู้ใช้ ก่อนเริ่มออกแบบหน้าจอ</span></p></div>
+      <div class="sk"><h3>Wireframing</h3><p><span class="en">Quick page structures to agree on layout and content early.</span><span class="lo">ໂຄງຮ່າງໜ້າຈໍແບບໄວ ເພື່ອຕົກລົງເລື່ອງ Layout ແລະ ເນື້ອຫາແຕ່ເນີ້ນໆ.</span><span class="th">โครงร่างหน้าจอแบบรวดเร็ว เพื่อตกลงเรื่อง Layout และเนื้อหาตั้งแต่เนิ่นๆ</span></p></div>
+      <div class="sk"><h3>Usability Testing</h3><p><span class="en">Testing with real users, collecting feedback and refining the UI.</span><span class="lo">ທົດສອບກັບຜູ້ໃຊ້ຈິງ, ເກັບ Feedback ແລະ ປັບປຸງ UI.</span><span class="th">ทดสอบกับผู้ใช้จริง เก็บ Feedback และปรับปรุง UI</span></p></div>
+      <div class="sk"><h3>Prototyping</h3><p><span class="en">Clickable mockups that show how the product works before development.</span><span class="lo">ຕົ້ນແບບທີ່ກົດໃຊ້ໄດ້ ເພື່ອສະແດງການເຮັດວຽກກ່ອນພັດທະນາຈິງ.</span><span class="th">ต้นแบบที่กดใช้งานได้ เพื่อแสดงการทำงานก่อนพัฒนาจริง</span></p></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="experience">
   <div class="wrap">
-    <h2><span class="en">Experience</span><span class="lo">ປະສົບການ</span></h2>
+    <h2><span class="en">Experience</span><span class="lo">ປະສົບການ</span><span class="th">ประสบการณ์</span></h2>
     <div class="tl">
-      <div class="job"><span class="n">1</span><div><p class="yr">2023 – 2026 · Graphic Design</p><p class="pl"><span class="en">Freelance graphic designer</span><span class="lo">ນັກອອກແບບກຣາຟິກ ແບບ Freelance</span></p></div></div>
-      <div class="job"><span class="n">2</span><div><p class="yr"><span class="en">2023 · UX/UI Designer (Intern)</span><span class="lo">2023 · UX/UI Designer (ຝຶກງານ)</span></p><p class="pl"><span class="en">Lao Telecommunications Public Company</span><span class="lo">ບໍລິສັດ ລາວໂທລະຄົມມະນາຄົມ ມະຫາຊົນ</span></p></div></div>
-      <div class="job"><span class="n">3</span><div><p class="yr"><span class="en">2024 – 2026 · Lead UX/UI Designer</span><span class="lo">2024 – 2026 · ຫົວໜ້ານັກອອກແບບ UX/UI</span></p><p class="pl">LaiLaoLab ICT Solutions</p></div></div>
+      <div class="job"><span class="n">1</span><div><p class="yr"><span class="en">2024 – 2026 · Lead UX/UI Designer</span><span class="lo">2024 – 2026 · ຫົວໜ້ານັກອອກແບບ UX/UI</span><span class="th">2024 – 2026 · หัวหน้านักออกแบบ UX/UI</span></p><p class="pl">LaiLaoLab ICT Solutions</p></div></div>
+      <div class="job"><span class="n">2</span><div><p class="yr">2023 – 2026 · Graphic Design</p><p class="pl"><span class="en">Freelance Graphic Designer</span><span class="lo">ນັກອອກແບບກຣາຟິກ ແບບ Freelance</span><span class="th">นักออกแบบกราฟิกแบบฟรีแลนซ์</span></p></div></div>
+      <div class="job"><span class="n">3</span><div><p class="yr"><span class="en">2023 · UX/UI Designer (Intern)</span><span class="lo">2023 · UX/UI Designer (ຝຶກງານ)</span><span class="th">2023 · UX/UI Designer (ฝึกงาน)</span></p><p class="pl"><span class="en">Lao Telecommunications Public Company</span><span class="lo">ບໍລິສັດ ລາວໂທລະຄົມມະນາຄົມ ມະຫາຊົນ</span><span class="th">บริษัท ลาวโทรคมนาคม มหาชน</span></p></div></div>
     </div>
   </div>
 </section>
 
 <section class="band alt" id="uxui">
   <div class="wrap">
-    <h2><span class="en">UX/UI design projects</span><span class="lo">ໂຄງການອອກແບບ UX/UI</span></h2>
+    <h2><span class="en">UX/UI design projects</span><span class="lo">ໂຄງການອອກແບບ UX/UI</span><span class="th">โครงการออกแบบ UX/UI</span></h2>
 
     <article class="proj">
       <div>
-        <h3><span class="en">State-Owned Enterprise Management System</span><span class="lo">ລະບົບ ຄຸ້ມຄອງວິສາຫະກິດລັດລົງທຶນ</span></h3>
-        <span class="tag"><span class="en">Ministry of Finance</span><span class="lo">ກະຊວງການເງິນ</span></span><span class="tag">Web system</span>
+        <h3><span class="en">State-Owned Enterprise Management System</span><span class="lo">ລະບົບ ຄຸ້ມຄອງວິສາຫະກິດລັດລົງທຶນ</span><span class="th">ระบบบริหารจัดการรัฐวิสาหกิจ</span></h3>
+        <span class="tag"><span class="en">Ministry of Finance</span><span class="lo">ກະຊວງການເງິນ</span><span class="th">กระทรวงการเงิน</span></span><span class="tag">Web system</span>
         <p class="en">A Ministry of Finance system for tracking the annual financial reports of state-owned enterprises. It was the first project I took over. I joined after usability testing had been done, collected the feedback, and refined the UI based on comments from the enterprises using the system for real.</p>
-        <p class="lo">ເປັນລະບົບຂອງກະຊວງການເງິນ ທີ່ໃຊ້ຕິດຕາມການລາຍງານການເງິນປະຈຳປີຂອງລັດວິສາຫະກິດຕ່າງໆ. ໂຄງການນີ້ແມ່ນໂຄງການທຳອິດທີ່ຂ້ອຍໄດ້ຮັບຕໍ່ ເຊິ່ງເຂົ້າມາໃນຊ່ວງທີ່ເຮັດ Usability Testing ແລ້ວ ແລະ ໄດ້ເປັນຄົນເກັບ Feedback ແລະ ປັບແກ້ UI ຕາມຄອມເມັ້ນຈາກລັດວິສາຫະກິດທີ່ໄດ້ນຳໃຊ້ຕົວຈິງ.</p>
+        <p class="lo">ລະບົບຂອງກະຊວງການເງິນ ທີ່ໃຊ້ຕິດຕາມການລາຍງານການເງິນປະຈຳປີຂອງລັດວິສາຫະກິດຕ່າງໆ. ໂຄງການນີ້ແມ່ນໂຄງການທຳອິດທີ່ຂ້ອຍໄດ້ຮັບຕໍ່ ເຊິ່ງເຂົ້າມາໃນຊ່ວງທີ່ເຮັດ Usability Testing ແລ້ວ ແລະ ໄດ້ເປັນຄົນເກັບ Feedback ແລະ ປັບແກ້ UI ຕາມຄອມເມັ້ນຈາກລັດວິສາຫະກິດທີ່ໄດ້ນຳໃຊ້ຕົວຈິງ.</p><p class="th">ระบบของกระทรวงการเงินที่ใช้ติดตามรายงานการเงินประจำปีของรัฐวิสาหกิจต่างๆ โครงการนี้เป็นโครงการแรกที่ฉันรับช่วงต่อ โดยเข้ามาในช่วงที่ทำ Usability Testing แล้ว และเป็นผู้เก็บ Feedback พร้อมปรับแก้ UI ตามความคิดเห็นจากรัฐวิสาหกิจที่ใช้งานจริง</p>
       </div>
       <div class="pics">
         <button class="z tall" type="button"><img src="img/i16.jpg" alt="System screens" loading="lazy"></button>
@@ -334,7 +348,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
         <h3>Move Taxi</h3>
         <span class="tag">Customer app</span><span class="tag">User Flow</span>
         <p class="en">A taxi-hailing system. I was responsible for designing the user flow of the Customer app and then turning it into the UI.</p>
-        <p class="lo">ເປັນລະບົບແທັກຊີ ເຊິ່ງຂ້ອຍໄດ້ຮັບຜິດຊອບໃນການອອກແບບ User Flow ຂອງແອັບ Customer ແລ້ວນຳມາອອກແບບເປັນ UI.</p>
+        <p class="lo">ລະບົບແທັກຊີ ເຊິ່ງຂ້ອຍໄດ້ຮັບຜິດຊອບໃນການອອກແບບ User Flow ຂອງແອັບ Customer ແລ້ວນຳມາອອກແບບເປັນ UI.</p><p class="th">ระบบแท็กซี่ ซึ่งฉันรับผิดชอบการออกแบบ User Flow ของแอป Customer แล้วนำมาออกแบบเป็น UI</p>
       </div>
       <div class="pics"><button class="z w" type="button"><img src="img/i14.jpg" alt="Move Taxi app and user flow" loading="lazy"></button></div>
     </article>
@@ -344,7 +358,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
         <h3>AEON Redesign</h3>
         <span class="tag">Payment flow</span><span class="tag">Redesign</span>
         <p class="en">AEON's instalment payment app. The redesign covered only the payment flow: AEON wanted users to keep the familiar table-style layout, while making it possible to pay several contracts or several instalments at once.</p>
-        <p class="lo">ແອັບສຳລັບຈ່າຍຄ່າງວດຂອງ AEON ເຊິ່ງເປັນການ Redesign ພຽງແຕ່ Flow ການຈ່າຍເງິນເທົ່ານັ້ນ. ທາງ AEON ຢາກໃຫ້ຜູ້ໃຊ້ຍັງມີຄວາມລຶ້ງເຄີຍກັບການຈ່າຍແບບເກົ່າທີ່ເປັນຮູບແບບຕາຕະລາງ ແຕ່ຢາກປັບໃຫ້ຜູ້ໃຊ້ສາມາດຈ່າຍຄ່າງວດພ້ອມກັນຫຼາຍສັນຍາ ຫຼື ຫຼາຍງວດໄດ້ພ້ອມກັນ.</p>
+        <p class="lo">ແອັບສຳລັບຈ່າຍຄ່າງວດຂອງ AEON ເຊິ່ງເປັນການ Redesign ພຽງແຕ່ Flow ການຈ່າຍເງິນເທົ່ານັ້ນ. ທາງ AEON ຢາກໃຫ້ຜູ້ໃຊ້ຍັງມີຄວາມລຶ້ງເຄີຍກັບການຈ່າຍແບບເກົ່າທີ່ເປັນຮູບແບບຕາຕະລາງ ແຕ່ຢາກປັບໃຫ້ຜູ້ໃຊ້ສາມາດຈ່າຍຄ່າງວດພ້ອມກັນຫຼາຍສັນຍາ ຫຼື ຫຼາຍງວດໄດ້ພ້ອມກັນ.</p><p class="th">แอปสำหรับชำระค่างวดของ AEON โดยเป็นการ Redesign เฉพาะ Flow การชำระเงิน AEON ต้องการให้ผู้ใช้ยังคุ้นเคยกับการชำระแบบเดิมที่เป็นรูปแบบตาราง แต่ปรับให้ชำระค่างวดได้หลายสัญญาหรือหลายงวดพร้อมกัน</p>
       </div>
       <div class="pics"><button class="z w" type="button"><img src="img/i20.jpg" alt="AEON payment screens" loading="lazy"></button></div>
     </article>
@@ -354,7 +368,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
         <h3>Move Food Delivery</h3>
         <span class="tag">Rider app</span><span class="tag">Web admin</span><span class="tag">Wireframe</span>
         <p class="en">A food ordering app where I was the main designer overseeing the whole project. I designed the wireframes for the Rider app, then went on to design the UI for the Rider app and the web admin.</p>
-        <p class="lo">ເປັນແອັບສັ່ງອາຫານ ເຊິ່ງຂ້ອຍໄດ້ເປັນ Main ຫຼັກໃນການເບິ່ງພາບລວມຂອງໂຄງການນີ້ ແລະ ເປັນຜູ້ອອກແບບ Wireframe ຂອງແອັບ Rider ແລ້ວສືບຕໍ່ອອກແບບ UI ຂອງແອັບ Rider ແລະ Web Admin.</p>
+        <p class="lo">ແອັບສັ່ງອາຫານ ເຊິ່ງຂ້ອຍໄດ້ເປັນ Main ຫຼັກໃນການເບິ່ງພາບລວມຂອງໂຄງການນີ້ ແລະ ເປັນຜູ້ອອກແບບ Wireframe ຂອງແອັບ Rider ແລ້ວສືບຕໍ່ອອກແບບ UI ຂອງແອັບ Rider ແລະ Web Admin.</p><p class="th">แอปสั่งอาหาร ซึ่งฉันเป็นผู้ดูแลภาพรวมหลักของโครงการ ออกแบบ Wireframe ของแอป Rider แล้วต่อยอดออกแบบ UI ของแอป Rider และ Web Admin</p>
       </div>
       <div class="pics"><button class="z" type="button" style="aspect-ratio:1/1"><img src="img/i15.jpg" alt="Food delivery app screens" loading="lazy"></button><button class="z" type="button" style="grid-column:span 2;aspect-ratio:auto"><img src="img/i21.jpg" alt="Rider app wireframes" loading="lazy" style="object-fit:contain;object-position:center"></button></div>
     </article>
@@ -364,7 +378,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
         <h3>Smart ODSC</h3>
         <span class="tag">Workflow</span><span class="tag">Web admin</span><span class="tag">Icon design</span>
         <p class="en">A project for the Party Central Organization Committee about submitting government documents. I was the main UI designer, from the workflow through to the UI of a data-heavy web admin, and also designed a distinctive icon set for the web and app.</p>
-        <p class="lo">Smart ODSC ເປັນໂຄງການທີ່ເຮັດໃຫ້ກັບຄະນະຈັດຕັ້ງສູນກາງພັກ ກ່ຽວກັບການຍື່ນເອກະສານທາງພາກລັດ. ຂ້ອຍໄດ້ເປັນ Main UI ໃນການອອກແບບ ຕັ້ງແຕ່ Workflow ຈົນເຖິງ UI ຂອງ Web Admin ທີ່ມີຂໍ້ມູນຈຳນວນຫຼາຍ ແລະ ໄດ້ອອກແບບ Icon ໃຫ້ມີຄວາມເປັນເອກະລັກຂອງ Web ແລະ App.</p>
+        <p class="lo">Smart ODSC ເປັນໂຄງການທີ່ເຮັດໃຫ້ກັບຄະນະຈັດຕັ້ງສູນກາງພັກ ກ່ຽວກັບການຍື່ນເອກະສານທາງພາກລັດ. ຂ້ອຍໄດ້ເປັນ Main UI ໃນການອອກແບບ ຕັ້ງແຕ່ Workflow ຈົນເຖິງ UI ຂອງ Web Admin ທີ່ມີຂໍ້ມູນຈຳນວນຫຼາຍ ແລະ ໄດ້ອອກແບບ Icon ໃຫ້ມີຄວາມເປັນເອກະລັກຂອງ Web ແລະ App.</p><p class="th">Smart ODSC เป็นโครงการที่ทำให้คณะจัดตั้งศูนย์กลางพรรค เกี่ยวกับการยื่นเอกสารภาครัฐ ฉันเป็น Main UI ในการออกแบบ ตั้งแต่ Workflow จนถึง UI ของ Web Admin ที่มีข้อมูลจำนวนมาก และออกแบบไอคอนให้มีเอกลักษณ์เฉพาะของ Web และ App</p>
       </div>
       <div class="pics"><button class="z w" type="button"><img src="img/i22.jpg" alt="Smart ODSC web admin and app" loading="lazy"></button></div>
     </article>
@@ -374,33 +388,64 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
 <section class="band" id="graphics">
   <div class="wrap">
     <div class="ghead">
-      <h2><span class="en">Graphic design</span><span class="lo">ຜົນງານອອກແບບກຣາຟິກ</span></h2>
-      <p class="gintro"><span class="en">Work grouped by product and series. Hover a card to fan out the designs, and click any piece to see it full size.</span><span class="lo">ຜົນງານແບ່ງຕາມສິນຄ້າ ແລະ ຊຸດໂພສ. ຊີ້ເມົ້າໃສ່ກາດເພື່ອກາງຮູບອອກ ແລະ ກົດທີ່ຮູບເພື່ອເບິ່ງຂະໜາດເຕັມ.</span></p>
+      <h2><span class="en">Graphic design</span><span class="lo">ຜົນງານອອກແບບກຣາຟິກ</span><span class="th">ผลงานออกแบบกราฟิก</span></h2>
+      <p class="gintro"><span class="en">Work grouped by product and series. Hover to pause, and click any piece to see it full size.</span><span class="lo">ຜົນງານແບ່ງຕາມສິນຄ້າ ແລະ ຊຸດໂພສ. ຊີ້ເມົ້າເພື່ອຢຸດ ແລະ ກົດທີ່ຮູບເພື່ອເບິ່ງຂະໜາດເຕັມ.</span><span class="th">ผลงานแบ่งตามสินค้าและชุดโพสต์ ชี้เมาส์เพื่อหยุด และคลิกที่รูปเพื่อดูขนาดเต็ม</span></p>
     </div>
-    <div class="pgrid">
-      <article class="pc wide">
-        <div class="fan" style="--w:22cqi;--o:8cqi"><button class="z" type="button" style="--r:-5.0deg;--y:15px;z-index:5"><img src="img/i10.jpg" alt="VARDEXIL Mask promotion" loading="lazy"></button><button class="z" type="button" style="--r:-3.0deg;--y:9px;z-index:7"><img src="img/i30.jpg" alt="VARDEXIL Mask product" loading="lazy"></button><button class="z" type="button" style="--r:-1.0deg;--y:3px;z-index:9"><img src="img/i31.jpg" alt="VARDEXIL Mask benefits" loading="lazy"></button><button class="z" type="button" style="--r:1.0deg;--y:3px;z-index:9"><img src="img/i32.jpg" alt="VARDEXIL Mask pricing" loading="lazy"></button><button class="z" type="button" style="--r:3.0deg;--y:9px;z-index:7"><img src="img/i33.jpg" alt="VARDEXIL Mask features" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:15px;z-index:5"><img src="img/i34.jpg" alt="VARDEXIL Mask ingredients" loading="lazy"></button></div>
-        <div class="pct"><span class="cnt"><span class="en">6 posters</span><span class="lo">6 ໂປສເຕີ</span></span><h3>VARDEXIL Mask</h3><p><span class="en">Ad posters for a face mask brand: promotions, pricing and product benefits.</span><span class="lo">ໂປສເຕີໂຄສະນາສຳລັບແບຣນແຜ່ນມາສໜ້າ: ໂປຣໂມຊັນ, ລາຄາ ແລະ ຈຸດເດັ່ນຂອງສິນຄ້າ.</span></p></div>
-      </article>
-      <article class="pc narrow">
-        <div class="fan" style="--w:32cqi;--o:11cqi"><button class="z" type="button" style="--r:-5.0deg;--y:9px;z-index:7"><img src="img/i11.jpg" alt="CUERIAKE serum" loading="lazy"></button><button class="z" type="button" style="--r:-1.7deg;--y:3px;z-index:9"><img src="img/i35.jpg" alt="CUERIAKE serum promotion" loading="lazy"></button><button class="z" type="button" style="--r:1.7deg;--y:3px;z-index:9"><img src="img/i25.jpg" alt="CUERIAKE water light" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:9px;z-index:7"><img src="img/i36.jpg" alt="CUERIAKE how to use" loading="lazy"></button></div>
-        <div class="pct"><span class="cnt"><span class="en">4 posters</span><span class="lo">4 ໂປສເຕີ</span></span><h3>CUERIAKE</h3><p><span class="en">Skincare posters: serum promotion, product benefits and a how-to-use guide.</span><span class="lo">ໂປສເຕີສິນຄ້າບຳລຸງຜິວ: ໂປຣໂມຊັນເຊລຳ, ຈຸດເດັ່ນຂອງສິນຄ້າ ແລະ ວິທີໃຊ້.</span></p></div>
-      </article>
-      <article class="pc narrow">
-        <div class="fan" style="--w:32cqi;--o:6cqi"><button class="z" type="button" style="--r:-5.0deg;--y:6px;z-index:8"><img src="img/i23.jpg" alt="Post: UI that looks good vs UI that communicates" loading="lazy"></button><button class="z" type="button" style="--r:0.0deg;--y:0px;z-index:10"><img src="img/i24.jpg" alt="Post: the 60-30-10 colour rule" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:6px;z-index:8"><img src="img/i26.jpg" alt="Post: 60-30-10 rule applied to UI" loading="lazy"></button></div>
-        <div class="pct"><span class="cnt"><span class="en">3 posts</span><span class="lo">3 ໂພສ</span></span><h3><span class="en">UI &amp; colour posts</span><span class="lo">ໂພສ UI ແລະ ການໃຊ້ສີ</span></h3><p><span class="en">Why good-looking UI still has to communicate, and how to apply the 60-30-10 colour rule.</span><span class="lo">ເປັນຫຍັງ UI ທີ່ສວຍຍັງຕ້ອງສື່ສານໄດ້ ແລະ ວິທີໃຊ້ກົດສີ 60-30-10.</span></p></div>
-      </article>
-      <article class="pc wide">
-        <div class="fan" style="--w:27cqi;--o:6cqi"><button class="z" type="button" style="--r:-5.0deg;--y:6px;z-index:8"><img src="img/i27.jpg" alt="Post: what is UX writing" loading="lazy"></button><button class="z" type="button" style="--r:0.0deg;--y:0px;z-index:10"><img src="img/i28.jpg" alt="Post: UX writing examples" loading="lazy"></button><button class="z" type="button" style="--r:5.0deg;--y:6px;z-index:8"><img src="img/i29.jpg" alt="Post: why UX writing matters" loading="lazy"></button></div>
-        <div class="pct"><span class="cnt"><span class="en">3 posts</span><span class="lo">3 ໂພສ</span></span><h3><span class="en">UX writing posts</span><span class="lo">ໂພສ UX Writing</span></h3><p><span class="en">A short series on what UX writing is, common examples and why it matters.</span><span class="lo">ຊຸດໂພສກ່ຽວກັບ UX Writing ແມ່ນຫຍັງ, ຕົວຢ່າງທີ່ພົບເລື້ອຍ ແລະ ເປັນຫຍັງຈຶ່ງສຳຄັນ.</span></p></div>
-      </article>
+    <div class="gs">
+      <div class="gsh">
+        <h3><span class="en">UX/UI knowledge posts</span><span class="lo">ໂພສໃຫ້ຄວາມຮູ້ UX/UI</span><span class="th">โพสต์ให้ความรู้ UX/UI</span></h3>
+        <span class="cnt"><span class="en">6 posts</span><span class="lo">6 ໂພສ</span><span class="th">6 โพสต์</span></span>
+        <p><span class="en">A series explaining UI basics: why good-looking UI still has to communicate, the 60-30-10 colour rule, and UX writing.</span><span class="lo">ຊຸດໂພສໃຫ້ຄວາມຮູ້ພື້ນຖານ UI: ເປັນຫຍັງ UI ທີ່ສວຍຍັງຕ້ອງສື່ສານໄດ້, ກົດການໃຊ້ສີ 60-30-10 ແລະ UX Writing.</span><span class="th">ชุดโพสต์ให้ความรู้พื้นฐาน UI: ทำไม UI ที่สวยยังต้องสื่อสารได้, กฎการใช้สี 60-30-10 และ UX Writing</span></p>
+      </div>
+      <div class="mq">
+        <div class="trk">
+          <button class="z" type="button"><img src="img/i23.jpg" alt="Post: UI that looks good vs UI that communicates" width="801" height="1100" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i24.jpg" alt="Post: the 60-30-10 colour rule" width="804" height="1066" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i26.jpg" alt="Post: 60-30-10 rule applied to UI" width="804" height="1066" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i27.jpg" alt="Post: what is UX writing" width="644" height="884" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i28.jpg" alt="Post: UX writing examples" width="644" height="884" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i29.jpg" alt="Post: why UX writing matters" width="644" height="884" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+    <div class="gs">
+      <div class="gsh">
+        <h3>VARDEXIL Mask</h3>
+        <span class="cnt"><span class="en">6 posters</span><span class="lo">6 ໂປສເຕີ</span><span class="th">6 โปสเตอร์</span></span>
+        <p><span class="en">Ad posters for a face mask brand: promotions, pricing and product benefits.</span><span class="lo">ໂປສເຕີໂຄສະນາສຳລັບແບຣນແຜ່ນມາສໜ້າ: ໂປຣໂມຊັນ, ລາຄາ ແລະ ຈຸດເດັ່ນຂອງສິນຄ້າ.</span><span class="th">โปสเตอร์โฆษณาสำหรับแบรนด์แผ่นมาส์กหน้า: โปรโมชัน ราคา และจุดเด่นของสินค้า</span></p>
+      </div>
+      <div class="mq">
+        <div class="trk">
+          <button class="z" type="button"><img src="img/i10.jpg" alt="VARDEXIL Mask promotion" width="676" height="673" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i30.jpg" alt="VARDEXIL Mask product" width="676" height="678" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i31.jpg" alt="VARDEXIL Mask benefits" width="674" height="674" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i32.jpg" alt="VARDEXIL Mask pricing" width="673" height="675" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i33.jpg" alt="VARDEXIL Mask features" width="676" height="673" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i34.jpg" alt="VARDEXIL Mask ingredients" width="676" height="674" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+    <div class="gs">
+      <div class="gsh">
+        <h3>CUERIAKE</h3>
+        <span class="cnt"><span class="en">4 posters</span><span class="lo">4 ໂປສເຕີ</span><span class="th">4 โปสเตอร์</span></span>
+        <p><span class="en">Skincare posters: serum promotion, product benefits and a how-to-use guide.</span><span class="lo">ໂປສເຕີສິນຄ້າບຳລຸງຜິວ: ໂປຣໂມຊັນເຊລຳ, ຈຸດເດັ່ນຂອງສິນຄ້າ ແລະ ວິທີໃຊ້.</span><span class="th">โปสเตอร์สินค้าบำรุงผิว: โปรโมชันเซรั่ม จุดเด่นของสินค้า และวิธีใช้</span></p>
+      </div>
+      <div class="mq">
+        <div class="trk">
+          <button class="z" type="button"><img src="img/i11.jpg" alt="CUERIAKE serum" width="335" height="338" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i35.jpg" alt="CUERIAKE serum promotion" width="678" height="674" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i25.jpg" alt="CUERIAKE water light" width="677" height="673" loading="lazy"></button>
+          <button class="z" type="button"><img src="img/i36.jpg" alt="CUERIAKE how to use" width="677" height="669" loading="lazy"></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band alt" id="events">
   <div class="wrap">
-    <h2><span class="en">Events and courses for teams</span><span class="lo">ກິດຈະກຳ ແລະ ຄອສສຳລັບທີມ</span></h2>
+    <h2><span class="en">Events and courses for teams</span><span class="lo">ກິດຈະກຳ ແລະ ຄອສສຳລັບທີມ</span><span class="th">กิจกรรมและคอร์สสำหรับทีม</span></h2>
     <div class="ev feat">
       <div class="ftitle">
         <p class="fn">01</p>
@@ -446,7 +491,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
       </div>
     </div>
     <div class="ev">
-      <h3><span class="en">Courses for teams</span><span class="lo">ຄອສສຳລັບທີມ</span></h3>
+      <h3><span class="en">Courses for teams</span><span class="lo">ຄອສສຳລັບທີມ</span><span class="th">คอร์สสำหรับทีม</span></h3>
       <div class="eg six">
         <button class="z" type="button"><img src="img/i54.jpg" alt="Team course" loading="lazy"></button>
         <button class="z" type="button"><img src="img/i55.jpg" alt="Team course" loading="lazy"></button>
@@ -464,11 +509,11 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
     <div class="ctop"><small>KHAMPHOY</small><span class="pill2">Portfolio 2026</span></div>
     <div class="cwrap">
       <div class="cleft">
-        <h2 class="ch"><span class="en">CONTACT US</span><span class="lo">ຕິດຕໍ່ພວກເຮົາ</span></h2>
+        <h2 class="ch"><span class="en">CONTACT US</span><span class="lo">ຕິດຕໍ່ພວກເຮົາ</span><span class="th">ติดต่อเรา</span></h2>
         <dl class="rows">
-          <div class="row"><dt><span class="en">PHONE :</span><span class="lo">ເບີໂທ :</span></dt><dd><a href="tel:+8562099786474">+856 20 9978 6474</a></dd></div>
-          <div class="row"><dt><span class="en">EMAIL :</span><span class="lo">ອີເມວ :</span></dt><dd><a href="mailto:phoykhamphoy@gmail.com">phoykhamphoy@gmail.com</a></dd></div>
-          <div class="row"><dt><span class="en">WORK :</span><span class="lo">ບ່ອນເຮັດວຽກ :</span></dt><dd>LaiLaoLab ICT Solutions<br><span class="en">Lead UX/UI Designer</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI</span></dd></div>
+          <div class="row"><dt><span class="en">PHONE :</span><span class="lo">ເບີໂທ :</span><span class="th">เบอร์โทร :</span></dt><dd><a href="tel:+8562099786474">+856 20 9978 6474</a></dd></div>
+          <div class="row"><dt><span class="en">EMAIL :</span><span class="lo">ອີເມວ :</span><span class="th">อีเมล :</span></dt><dd><a href="mailto:phoykhamphoy@gmail.com">phoykhamphoy@gmail.com</a></dd></div>
+          <div class="row"><dt><span class="en">WORK :</span><span class="lo">ບ່ອນເຮັດວຽກ :</span><span class="th">ที่ทำงาน :</span></dt><dd>LaiLaoLab ICT Solutions<br><span class="en">Lead UX/UI Designer</span><span class="lo">ຫົວໜ້ານັກອອກແບບ UX/UI</span><span class="th">หัวหน้านักออกแบบ UX/UI</span></dd></div>
         </dl>
       </div>
       <div class="cright">
@@ -482,7 +527,7 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span class="en">© 2026 Khamphoy Xayyavong · UX/UI &amp; Graphic Designer</span><span class="lo">© 2026 ຄຳພອຍ ໄຊຍະວົງ · ນັກອອກແບບ UX/UI ແລະ ກຣາຟິກ</span></div></footer>
+<footer><div class="wrap"><span class="en">© 2026 Khamphoy Xayyavong · UX/UI &amp; Graphic Designer</span><span class="lo">© 2026 ຄຳພອຍ ໄຊຍະວົງ · ນັກອອກແບບ UX/UI ແລະ ກຣາຟິກ</span><span class="th">© 2026 คำพอย ไซยะวง · นักออกแบบ UX/UI และกราฟิก</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <img id="lbimg" alt="">
@@ -500,13 +545,13 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
     try{localStorage.setItem('kp-lang',l)}catch(e){}
   };
   let saved=null;try{saved=localStorage.getItem('kp-lang')}catch(e){}
-  if(saved==='lo'||saved==='en')setLang(saved);
+  if(saved==='lo'||saved==='en'||saved==='th')setLang(saved);
   for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window&&!reduce){
     root.classList.add('js');
-    const sel='.gintro,section h2,.about .txt,.fact,.sk,.thumbs .z,.job,.proj>div,.pics .z,.pc,.ev h3,.eg .z,.fcol .z,.ftitle,.jm .z,.ch,.row,.photo';
+    const sel='.gintro,section h2,.about .txt,.fact,.sk,.thumbs .z,.job,.proj>div,.pics .z,.gsh,.mq,.ev h3,.eg .z,.fcol .z,.ftitle,.jm .z,.ch,.row,.photo';
     const els=[...document.querySelectorAll(sel)];
     const groups=new Map();
     for(const el of els){const k=el.parentElement;const n=groups.get(k)||0;groups.set(k,n+1);el.style.setProperty('--d',Math.min(n,7)*0.08+'s');el.classList.add('rv')}
@@ -543,12 +588,17 @@ h2{font-size:clamp(46px,6vw,80px);line-height:.92;color:var(--ink)}
   document.getElementById('car-next').addEventListener('click',()=>{step(1);pause();play()});
   car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
   }
+  const mqs=[...document.querySelectorAll('.mq')];
+  mqs.forEach(m=>{const t=m.querySelector('.trk');[...t.children].forEach(o=>{const c=o.cloneNode(true);c.classList.add('zc');c.classList.remove('rv','in');c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.addEventListener('click',()=>o.click());t.appendChild(c)})});
+  const fit=()=>mqs.forEach(m=>{const t=m.querySelector('.trk');const os=[...t.querySelectorAll('.z:not(.zc)')];const w=os.reduce((a,o)=>a+o.getBoundingClientRect().width+parseFloat(getComputedStyle(o).marginRight),0);const run=w>m.clientWidth+2;m.classList.toggle('run',run);if(run)t.style.setProperty('--dur',(w/45).toFixed(1)+'s')});
+  fit();addEventListener('load',fit);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,150)});
+  document.querySelectorAll('.trk img').forEach(i=>i.addEventListener('load',fit,{once:true}));
   const items=[...document.querySelectorAll('.z:not(.zc)')];
   const lb=document.getElementById('lb'),img=document.getElementById('lbimg');
   let cur=0,last=null;
   const show=i=>{cur=(i+items.length)%items.length;const s=items[cur].querySelector('img');img.src=s.src;img.alt=s.alt};
-  const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.getElementById('lbx').focus()};
-  const close=()=>{lb.classList.remove('on');if(last)last.focus()};
+  const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.body.classList.add('lbon');document.getElementById('lbx').focus()};
+  const close=()=>{lb.classList.remove('on');document.body.classList.remove('lbon');if(last)last.focus()};
   items.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
   document.getElementById('lbx').addEventListener('click',close);
   document.getElementById('lbp').addEventListener('click',e=>{e.stopPropagation();show(cur-1)});
